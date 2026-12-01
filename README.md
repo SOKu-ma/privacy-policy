@@ -13,6 +13,7 @@ GitHub Pages publishes files from the repository root, so existing public HTML p
 - `soccer-lineup-board/index.html` (app homepage / アプリ紹介)
 - `soccer-lineup-board/privacy.html`
 - `soccer-lineup-board/terms.html`
+- `soccer-lineup-board/team-share/ja.html` (チーム共有の使い方とFAQ / 日本語)
 - `futsal-lineup-board/privacy.html`
 - `futsal-lineup-board/terms.html`
 - `soccer-referee/privacy.html`
