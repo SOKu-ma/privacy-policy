@@ -158,17 +158,17 @@ details > p { margin: 6px 0 0; color: #3a3a3c; font-size: 14px; }
   </header>
 
   <nav class="who" aria-label="手順を選ぶ">
-    <a href="#owner"><b>共有する人</b><span>監督など、チームの持ち主</span></a>
-    <a href="#member"><b>招かれた人</b><span>コーチ・選手・保護者</span></a>
+    <a href="#owner"><b>オーナー</b><span>チームを共有する監督など<br>チームプランが必要</span></a>
+    <a href="#member"><b>招かれた人</b><span>コーチ・選手・保護者<br>無料</span></a>
   </nav>
 
   <!-- しくみ -->
   <section class="panel" id="overview">
     <h2>しくみ</h2>
-    <div class="diagram" role="img" aria-label="持ち主の Google ドライブにチームのファイルを置き、編集の人と閲覧の人がそこから読む図">
-      <div class="node"><b>持ち主</b>チームプラン</div>
+    <div class="diagram" role="img" aria-label="オーナーの Google ドライブにチームのファイルを置き、編集の人と閲覧の人がそこから読む図">
+      <div class="node"><b>オーナー</b>チームプラン</div>
       <div class="arrow">→</div>
-      <div class="node drive"><b>持ち主の Google ドライブ</b>チームのファイル</div>
+      <div class="node drive"><b>オーナーの Google ドライブ</b>チームのファイル</div>
       <div class="arrow">→</div>
       <div class="members">
         <div class="node"><b>編集の人</b>下書きから一緒に作る</div>
@@ -182,9 +182,10 @@ details > p { margin: 6px 0 0; color: #3a3a3c; font-size: 14px; }
     </div>
   </section>
 
-  <!-- 持ち主 -->
+  <!-- オーナー -->
   <section class="panel" id="owner">
-    <h2>共有する人 <span class="tag">チームプラン</span></h2>
+    <h2>オーナー <span class="tag">チームプラン</span></h2>
+    <p class="point">チームを共有するには、オーナーの<b>チームプラン</b>（有料。プレミアムの機能もすべて含みます）が必要です。招かれた人は無料です。</p>
     <div class="flow">
 
       <div class="card-step" id="owner-start">
@@ -264,7 +265,7 @@ details > p { margin: 6px 0 0; color: #3a3a3c; font-size: 14px; }
           <div class="body">
             <div class="field"><div class="lbl">招待のリンク</div>https://drive.google.com/…</div>
             <div class="field"><div class="lbl">チームでの名前</div>佐藤 蓮の父</div>
-            <div class="sub">持ち主の承認の画面に出ます</div>
+            <div class="sub">オーナーの承認の画面に出ます</div>
             <div class="btn fill mark">Google で参加を依頼する</div>
           </div>
         </div>
@@ -282,7 +283,7 @@ details > p { margin: 6px 0 0; color: #3a3a3c; font-size: 14px; }
             <div class="gbtn mark" data-label="押す">アクセス権限をリクエスト</div>
           </div>
         </div>
-        <div class="cap"><span class="n">2</span><div><b>［アクセス権限をリクエスト］</b><small>メッセージ欄に名前を貼ると、持ち主に伝わる</small></div></div>
+        <div class="cap"><span class="n">2</span><div><b>［アクセス権限をリクエスト］</b><small>メッセージ欄に名前を貼ると、オーナーに伝わる</small></div></div>
       </div>
 
       <div class="card-step" id="member-wait">
@@ -354,7 +355,7 @@ details > p { margin: 6px 0 0; color: #3a3a3c; font-size: 14px; }
       </details>
       <details id="faq-not-approved">
         <summary>ファイルが出ない／「まだ承認されていないようです」と出る</summary>
-        <p>まだ承認されていないか、依頼と違うアカウントを選んでいます。持ち主に承認を確かめ、依頼に使ったアカウントで、もう一度［参加する］を押してください。</p>
+        <p>まだ承認されていないか、依頼と違うアカウントを選んでいます。オーナーに承認を確かめ、依頼に使ったアカウントで、もう一度［参加する］を押してください。</p>
       </details>
       <details id="faq-picker-button">
         <summary>案内の青いボタンを押しても進まない</summary>
@@ -365,32 +366,32 @@ details > p { margin: 6px 0 0; color: #3a3a3c; font-size: 14px; }
         <p>アプリの中の Google の画面は、ブラウザとログインが別のことがあります。依頼に使ったアカウントでログインしてください。</p>
       </details>
       <details id="faq-request-not-arrived">
-        <summary>（共有する人）依頼が届かない</summary>
+        <summary>（オーナー）依頼が届かない</summary>
         <p>相手が［アクセス権限をリクエスト］まで押したかを確かめてください。届くまで少しかかることがあります。</p>
       </details>
       <details id="faq-roles">
-        <summary>（共有する人）編集・閲覧を変えたい／メンバーを外したい</summary>
+        <summary>（オーナー）編集・閲覧を変えたい／メンバーを外したい</summary>
         <p>共有の画面のメンバーの行で、右の権限のボタンから変えられます。</p>
       </details>
       <details id="faq-stop">
         <summary>共有をやめたらどうなる？</summary>
-        <p>持ち主のチームは自分だけのチームに戻ります。メンバーの端末からは、チームが外れます。</p>
+        <p>オーナーのチームは自分だけのチームに戻ります。メンバーの端末からは、チームが外れます。</p>
       </details>
       <details id="faq-leave">
         <summary>（招かれた人）チームから抜けたい</summary>
-        <p>チームの一覧で［チームから抜ける］を押し、［持ち主に知らせる］で伝えてください。</p>
+        <p>チームの一覧で［チームから抜ける］を押し、［オーナーに知らせる］で伝えてください。</p>
       </details>
       <details id="faq-data-location">
         <summary>データはどこにある？</summary>
-        <p>持ち主の Google ドライブです。ドライブでファイルを直接直したり消したりすると、共有が動かなくなります。</p>
+        <p>オーナーの Google ドライブです。ドライブでファイルを直接直したり消したりすると、共有が動かなくなります。</p>
       </details>
       <details id="faq-price">
         <summary>料金は？</summary>
-        <p>チームプランが要るのは共有する人だけで、招かれた人は無料です。チームプランが切れると共有は一時停止し、データは消えません。</p>
+        <p>チームプランが要るのはオーナーだけで、招かれた人は無料です。チームプランが切れると共有は一時停止し、データは消えません。</p>
       </details>
       <details id="faq-limits">
         <summary>何人まで招ける？</summary>
-        <p>1チームに、持ち主のほかに100人までです。</p>
+        <p>1チームに、オーナーのほかに100人までです。</p>
       </details>
     </div>
   </section>
