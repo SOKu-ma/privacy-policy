@@ -93,7 +93,7 @@
                 This Privacy Policy describes how Soccer Lineup Board (hereinafter referred to as "the App")
                 handles user information to ensure safe and secure usage.
             </p>
-            <p>Last updated: November 30, 2026</p>
+            <p>Last updated: December 3, 2026</p>
 
             <h2>1. Information We Collect</h2>
             <p>The App may collect the following information:</p>
@@ -102,6 +102,9 @@
                 <li>Crash reports and device diagnostics collected through Firebase Crashlytics</li>
                 <li>An anonymized user ID and purchase or subscription information required to manage purchase status
                     through RevenueCat</li>
+                <li>If you share a team with the Team Plan, the information stored on the developer's relay server,
+                    such as the team name, the team roster (names in the team, roles, and join dates), anonymous user
+                    IDs, notification addresses, and an activity log (Section 3)</li>
             </ul>
             <p>
                 Team names, player names, opponent names, notes, and the content of formation images created by users
@@ -110,9 +113,9 @@
             <p>
                 Data entered in the App is generally stored on the user's device. If you turn on Sync Across Devices or
                 use Switch Devices, your data is saved to your own iCloud or Google Drive account as described in
-                Section 2. If you share a team with the Team Plan, the team's data is saved to the Google Drive of the
-                person who shares it and can be seen by the people they invite, as described in Section 3. The
-                developer does not receive this data. Data may also leave your device when you choose to
+                Section 2. If you share a team with the Team Plan, that team's data is saved to the Owner's Google Drive
+                and reaches the Members the Owner approves through the developer's relay server, as described in
+                Section 3. The relay server does not store the team's data itself. Data may also leave your device when you choose to
                 use operating system sharing features, device backups, or similar functions.
             </p>
 
@@ -169,79 +172,138 @@
 
             <h2>3. Team Sharing (Team Plan)</h2>
             <p>
-                With the Team Plan, the person who shares a team (hereinafter the "Owner", such as a manager or coach)
-                can share one team's data with the people they invite (hereinafter "Members", such as coaches, players,
-                and parents) through Google Drive. The developer does not operate a server for this feature and does
-                not receive, view, or store the shared data.
+                With the Team Plan, the person who shares a team (the "Owner", such as a manager or coach) can share
+                one team's data with the people they invite and approve (the "Members", such as coaches, players, and
+                parents). The team's data is kept in the Owner's Google Drive and travels between the Owner's and
+                Members' devices through a relay server operated by the developer (built on Google Firebase, with data
+                stored in the Tokyo region). The relay server does not store the team's data itself.
             </p>
             <ul>
-                <li><strong>What is shared:</strong> The data of the one team being shared, including its lineups,
-                    squads, player directory (including player names), tactics boards, match records (including opponent
-                    names, scores, and what happened in each match), and custom formation templates. The shared file also includes the same technical information as in Section 2,
-                    such as a random device ID, the device model name, and the date and time it was saved. Your other
-                    teams are not shared. When you start sharing, the team moves from your own data to the shared
-                    file. When you stop sharing, it moves back to your own data.</li>
-                <li><strong>Where it is saved:</strong> As a regular file in a folder the App creates in the Owner's own Google
-                    Drive. The file name includes the team name. Besides the team's data, the App saves only the
-                    technical information described above (in the file's description) and a few internal labels that
-                    the App uses to find the file and to tell whether sharing is paused. The App also attaches a preview
-                    image to the file; this image is the same for every team and does not include your team's content.
-                    It uses the Owner's Google
-                    Drive storage. The Owner can also see this file in Google Drive.</li>
-                <li><strong>Only files the App created or you chose:</strong> For team sharing, the App requests the
-                    Google Drive permission <code>https://www.googleapis.com/auth/drive.file</code>. With this
-                    permission, the App can access only the files it created and the files you chose to open with the
-                    App (such as a shared team file you joined from an invitation link). The App cannot see your other
-                    files in Google Drive. The Owner is asked for this permission when sharing a team, and Members are
-                    asked when joining one. Owners who use iCloud for Sync Across Devices also sign in with Google to
-                    share a team.</li>
-                <li><strong>Who can see it:</strong> Only the Owner and the Members the Owner has approved. The Owner
-                    gives each Member permission to view or to edit through Google Drive's sharing settings, and can
-                    change or remove it at any time. Members with view permission can only view the shared team.
-                    Members with edit permission can also change it, and their changes reach the Owner and the other
-                    Members. People who are not approved cannot see the data, even if they have the invitation link. Please note that if the Owner changes the file's sharing settings
-                    directly in Google Drive (for example, to "Anyone with the link"), those settings apply.</li>
-                <li><strong>Joining and approval:</strong> A person who wants to join opens the invitation link and
-                    uses Google Drive's "Request access" (the invitation can also be scanned as a QR code with the camera in
-                    the App; the camera image is used only on the device to read the code and is not saved or sent).
-                    With the request, Google shows the Owner the name and email address of the requester's Google
-                    account and any message the requester adds; Google may also notify the Owner by email. To show the
-                    request for approval, the Owner's App reads the
-                    requester's email address from Google Drive. To show who has access, the Owner's App also reads
-                    the email addresses and Google Drive display names of the people who have access to the shared
-                    file. This information is read only on the Owner's device while these screens are shown. It is not
-                    saved on the device and is not sent to the developer. In Google Drive, people with access to the
-                    file may also be able to see the names and email addresses of the others who have access, according
-                    to Google's specifications.</li>
-                <li><strong>Notifications of requests:</strong> On the Owner's device, the App periodically checks in
-                    the background whether new access requests have arrived for the teams the Owner is sharing, and
-                    shows a notification on the device (with the team name and the number of requests) if notifications
-                    are allowed. To avoid notifying you twice, the App saves only the IDs of the requests it has already
-                    shown, on the device. It does not save requesters' email addresses or names.</li>
-                <li><strong>Your Google account on the device:</strong> To use the same Google account next time, the
-                    App saves the email address of the Google account you used to share or join a team, only on your
-                    device. It is not included in the shared file and is not sent to the developer.</li>
-                <li><strong>Data on Members' devices:</strong> Each Member's device keeps the content of the shared
-                    team as it was last received from the shared file.</li>
-                <li><strong>When sharing stops:</strong> If the Owner deletes the shared file, stops sharing, or removes
-                    a Member, updates to the team no longer reach that Member. A team whose sharing has stopped can
-                    still be viewed (view only) on the Member's device, as last received. When a Member leaves a team,
-                    the App removes that team from the Member's device. A Member can leave a team at any time. When the
-                    Owner stops sharing, the Owner chooses whether to keep or delete the file in their Google Drive
-                    (keep is the default).</li>
-                <li><strong>When the Team Plan ends:</strong> If the Owner's Team Plan ends, updates to the shared team
-                    stop, and both the Owner and the Members can only view the last saved version. The data is not
-                    deleted. If the Owner purchases the Team Plan again, sharing resumes. The Owner can also stop sharing
-                    to move the team back to their own data and edit it. The same applies when the Owner changes from
-                    the Team Plan back to Premium (from the next renewal date).</li>
+                <li><strong>What is shared:</strong> The data of the one team being shared: its lineups, squads, player
+                    directory (including player names), tactics boards, match records (including opponent names, scores,
+                    and what happened in each match), and custom formation templates. The shared file also includes the
+                    same technical information as in Section 2 (a random device ID, the device model name, the date and
+                    time it was saved, and a summary of the number of items). The Owner's other teams are not
+                    shared.</li>
+                <li><strong>Where it is saved:</strong> In a file the App creates in the Owner's own Google Drive. The
+                    file name includes the team name, and the file uses the Owner's Google storage. The Owner can also
+                    see the file in Google Drive.</li>
+                <li><strong>The Owner's Google permission:</strong> The Owner grants permission on Google's screen
+                    once, when they first share a team. The App asks only for the Google Drive scope
+                    <code>https://www.googleapis.com/auth/drive.file</code> and the basic scopes used to recognize the
+                    Google account (<code>openid</code> and <code>email</code>). With drive.file, the App can access
+                    only the files it created; it cannot see anything else in the Owner's Google Drive. The key that
+                    Google issues for this permission (a refresh token) is never kept on the Owner's device. It is
+                    encrypted with Google Cloud KMS and stored on the relay server, and it is used only to read and
+                    write the team files the App created. Each time the relay server receives or refreshes the key, it
+                    checks which scopes were granted; if any other scope is included, it revokes the key instead of
+                    storing it. The relay server does not store the email address of the Google account. To tell
+                    accounts apart, it stores only Google's internal ID for the account.</li>
+                <li><strong>Members don't use a Google account:</strong> To join, a Member opens the invitation link or
+                    QR code, enters the name they want to use in the team, and sends a request. (The QR code can be
+                    scanned with the camera in the App. The camera image is used only on the device to read the code
+                    and is never saved or sent.) The App creates an anonymous user ID on the Member's device (Firebase
+                    Authentication anonymous sign-in), and the team roster is managed with this ID. The ID does not
+                    contain a name or email address. Because the ID belongs to the device, a Member who switches to a
+                    new phone needs to request to join again. The Owner also has an anonymous user ID of the same
+                    kind.</li>
+                <li><strong>What the relay server stores:</strong>
+                    <ul>
+                        <li>Team information: the team name, the sharing status (active, paused, re-authorization
+                            needed, or ended), the data version number, and the number of people</li>
+                        <li>Team roster: each person's anonymous user ID, name in the team (display name), role (Owner,
+                            edit, or view), and the date they joined</li>
+                        <li>Join requests: the requester's anonymous user ID, the name entered in the request, and when
+                            it was sent (deleted when the Owner approves or declines it)</li>
+                        <li>Owner information: the anonymous user ID, Google's internal ID for the account, the Team
+                            Plan status, and the anonymized RevenueCat user ID used to check purchase status</li>
+                        <li>The Owner's Google key: the encrypted key, the granted scopes, and when it last worked (it
+                            cannot be read from any device)</li>
+                        <li>Team file information: the Google Drive file ID and the technical information attached to
+                            the shared file (a random device ID, the device model name, the date and time it was saved,
+                            and a summary of the number of items). The file ID never leaves the relay server</li>
+                        <li>Invitations: a hash of the invitation code (the code itself is not stored)</li>
+                        <li>Notification addresses: Firebase Cloud Messaging registration tokens</li>
+                        <li>Activity log: who (by anonymous user ID) did what and when (creating a team, approving,
+                            declining, changing a role, removing someone, leaving, updating the file, pausing, and so
+                            on), with the data version number. It does not include the content of the team's data</li>
+                        <li>Abuse-prevention counters: a hash of the user ID and the number of calls in each time
+                            window</li>
+                    </ul>
+                    In addition, Google Cloud, which runs the server, automatically keeps operational logs such as the
+                    time of each call, IP addresses, and error details. These logs are used only to investigate defects
+                    and abuse, and are deleted after Google Cloud's default period (30 days).
+                </li>
+                <li><strong>Team data only passes through:</strong> When a Member views or changes the team, the relay
+                    server first checks that person's role in the roster, then uses the Owner's key to read or write the
+                    file in the Owner's Google Drive and passes the content along unchanged. The relay server does not
+                    store the content of the team's data, and the developer does not look at it. Before writing, it
+                    checks only the size and format (that the data comes from the App, which team it belongs to, and
+                    whether it is based on the latest version). Members with the view role receive only what the Owner
+                    has published.</li>
+                <li><strong>Who can see it:</strong> Only the Owner and the Members the Owner has approved. Having the
+                    invitation link alone does not give access to the data. The Owner chooses the edit or view role for
+                    each Member and can change the role or remove the Member at any time. When approving a request, the
+                    Owner can correct the name that came with it. If a Member with the same name is already in the
+                    team, the Owner can choose to replace them, and the earlier user ID is removed from the roster.
+                    Changes made by Members with the edit role reach the Owner and the other Members. The Owner and the
+                    Members can see the same team roster (names in the team and roles).</li>
+                <li><strong>Notifications:</strong> The App notifies the Owner when a join request arrives, and notifies
+                    a Member when the Owner approves or declines their request and when they are no longer in the team.
+                    Notifications contain the team name and a short message, and are delivered through Firebase Cloud
+                    Messaging (and, on iPhone and iPad, also through Apple Push Notification service). They appear only
+                    if you allow notifications on your device.</li>
+                <li><strong>Checking that calls come from the genuine App:</strong> To prevent unauthorized calls, the
+                    App uses Firebase App Check. This means your device is checked through Apple or Google to confirm
+                    that it is running the genuine App (App Attest on iPhone and iPad, Play Integrity on Android).</li>
+                <li><strong>When you are no longer in the team:</strong> If the Owner removes a Member, a Member leaves
+                    the team, or the Owner stops sharing, the App tells the Member and then deletes that team's data
+                    from the Member's device.</li>
+                <li><strong>When the Team Plan ends:</strong> If the Owner's Team Plan ends, sharing is paused and the
+                    relay server stops passing on the team file. Both the Owner and the Members can only view the last
+                    version on their devices. No data is deleted. If the Owner subscribes to the Team Plan again, sharing
+                    resumes. RevenueCat informs the relay server of the Team Plan status.</li>
+                <li><strong>When the Owner needs to allow access again:</strong> If the Owner's Google permission stops
+                    working (for example, because the Owner removed the App's access in their Google Account settings),
+                    sharing stops and the Owner is asked to grant permission again. Members do not receive team updates
+                    until the Owner does so.</li>
+                <li><strong>How long data is kept and when it is deleted:</strong>
+                    <ul>
+                        <li>When a Member is removed or leaves: that person is deleted from the roster.</li>
+                        <li>Join requests: deleted when the Owner approves or declines them.</li>
+                        <li>When the Owner stops sharing: the team information (including the team name), roster, join
+                            requests, invitations, and activity log are deleted immediately. A minimal record used to
+                            tell Members' devices that sharing has ended (only the team identifier and a mark that
+                            sharing has ended) is deleted within 30 days. If the Owner has no other shared team, the
+                            relay server asks Google to revoke the permission and then deletes the key as well.</li>
+                        <li>When the Owner deletes their registration: the relay server asks Google to revoke the
+                            permission, then deletes the key, the Owner information, and the team information, rosters,
+                            invitations, and activity logs of all of the Owner's teams.</li>
+                        <li>Notification addresses: deleted when the person is no longer in any team.</li>
+                        <li>Abuse-prevention counters: deleted automatically when they expire.</li>
+                        <li>The file in the Owner's Google Drive stays there after sharing stops. The Owner can delete
+                            it in Google Drive at any time.</li>
+                        <li>The Owner can revoke the App's access at any time from "Third-party apps &amp; services" in
+                            their Google Account (<a href="https://myaccount.google.com/connections" target="_blank"
+                                rel="noopener noreferrer">myaccount.google.com/connections</a>). Revoking access stops
+                            sharing.</li>
+                    </ul>
+                </li>
                 <li><strong>Analytics:</strong> For team sharing, the App sends Firebase Analytics only general usage
                     information, such as which steps of sharing, inviting, approving, and joining were used, whether
                     they succeeded or failed, the type of error, your role in the team (Owner, edit, or view), and
-                    numbers or ranges such as the number of shared teams or requests. It also sends crash reports to
-                    Firebase Crashlytics. Email addresses, names of Google accounts or Members, team names, player
-                    names, other content you entered, file IDs, invitation links, device names, and access tokens are
-                    not sent. The exact number of Members is not sent either.</li>
+                    ranges such as the number of shared teams or requests. It also sends crash reports to Firebase
+                    Crashlytics. Team names, names in the team, player names and other content you entered, user IDs,
+                    file IDs, invitation links, device names, and keys are not sent.</li>
             </ul>
+            <p>
+                <strong>Your rights:</strong> A Member can leave a team at any time, which removes them from the
+                roster. The Owner can correct names in the team, change roles, and remove Members in the App. To ask
+                for access to, correction or deletion of, or a stop to the use of the information stored on the relay
+                server, please contact us using the form in Section 9. Because the roster is managed with anonymous user
+                IDs, we will ask for the team name and your name in the team so that we can find your information. We
+                will respond within a reasonable period, as required by law.
+            </p>
             <p>
                 The Owner is responsible for deciding whom to invite and what information to include in a shared team.
                 Player names may include the names of children. Before sharing information about children, please
@@ -259,14 +321,16 @@
                     configuration data in your Google Drive): used only to back up your App data to the hidden folder
                     and to sync it across your own devices (Section 2).</li>
                 <li><code>https://www.googleapis.com/auth/drive.file</code> (see, edit, create, and delete only the
-                    specific Google Drive files you use with this app): used only for team sharing (Section 3), to
-                    create, read, and update the shared team file, to share it with the Members the Owner approves,
-                    to read the email addresses and display names needed to approve requests and show who has
-                    access, to check in the background for new access requests and notify the Owner, and to confirm
-                    the email address of the Google account used for team sharing.</li>
-                <li>Data obtained through Google APIs is processed only on your device. It is not sent to the developer
-                    or to any third party other than Google. Team data is shared only with the Members the Owner has
-                    approved, through Google Drive, at the Owner's direction.</li>
+                    specific Google Drive files you use with this app), together with <code>openid</code> and
+                    <code>email</code>: requested only from the Owner, and used only for team sharing (Section 3), to
+                    create, read, and update the shared team file the App created and to recognize the Owner's Google
+                    account. The key for this permission is encrypted and stored on the developer's relay server, and
+                    is never given to the Owner's device or to Members.</li>
+                <li>Data obtained through Google APIs for Sync Across Devices and Switch Devices is processed only on
+                    your device and is not sent to the developer. For team sharing, the content of the team file in
+                    Google Drive passes through the developer's relay server, which does not store it and passes it, at
+                    the Owner's direction, only to the Members the Owner has approved. It is not sent to any third
+                    party other than Google.</li>
                 <li>Data obtained through Google APIs is not used for advertising, is not sold, and is not used to
                     develop, improve, or train generalized artificial intelligence or machine learning models. The
                     developer does not read this data.</li>
@@ -295,8 +359,15 @@
                 data is saved to your own iCloud account.<br>
                 <strong>Google Drive and Google Sign-In (Google):</strong> When you choose Google Drive, the App uses
                 Google Sign-In to obtain your permission and saves your data to the hidden folder in your own Google
-                Drive. When you share a team, the App saves the team's data as a file in the Owner's Google Drive and
-                shares it with the approved Members through Google Drive.
+                Drive. When you share a team, the Owner grants permission with Google, and the App saves the team's data as
+                a file in the Owner's Google Drive.<br>
+                <strong>Firebase Authentication, Cloud Functions for Firebase, Cloud Firestore, Cloud KMS, Firebase
+                    Cloud Messaging, and Firebase App Check (Google):</strong> When you share a team, these services are
+                used to issue anonymous user IDs, run the relay server, store the roster and related information (in the
+                Tokyo region), encrypt the Owner's Google key, send notifications, and check that calls come from the
+                genuine App (Section 3).<br>
+                <strong>Apple Push Notification service (Apple):</strong> Used to deliver team sharing notifications to
+                iPhone and iPad.
             </p>
 
             <h2>6. Purpose of Use</h2>
@@ -304,7 +375,8 @@
             <ul>
                 <li>Providing and maintaining the App and premium features</li>
                 <li>Providing Sync Across Devices and Switch Devices at your request</li>
-                <li>Providing team sharing at the request of the Owner and Members</li>
+                <li>Providing team sharing at the request of the Owner and Members (including join requests, approval,
+                    and notifications)</li>
                 <li>Verifying purchase status and restoring purchases</li>
                 <li>Analyzing usage trends and improving functionality</li>
                 <li>Investigating crashes, defects, and abuse</li>
@@ -316,7 +388,8 @@
                 include the names of children. The developer does not collect player names or other content you enter.
                 Data saved with Sync Across Devices or Switch Devices is stored only on your devices and in your own
                 iCloud or Google account. When you share a team, its data, including player names, is stored in the
-                Owner's Google Drive and can be seen by the Members the Owner invites. When you enter information about
+                Owner's Google Drive and can be seen by the Members the Owner approves, through the developer's relay
+                server (which does not store the team's data). When you enter information about
                 children, please obtain consent from their parents or guardians where necessary, and enter only the
                 minimum information needed for team management. The Owner is responsible for handling children's
                 information in a shared team, such as obtaining consent from parents or guardians before sharing it

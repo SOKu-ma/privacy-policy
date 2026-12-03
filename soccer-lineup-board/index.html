@@ -133,22 +133,25 @@
             </p>
             <ul>
                 <li><strong>Only when you turn it on:</strong> The App accesses Google Drive only after you turn on
-                    Sync Across Devices or Switch Devices and choose Google Drive, or share or join a team, and grant
-                    permission on Google's screen.</li>
+                    Sync Across Devices or Switch Devices and choose Google Drive, or after the Owner who shares a team
+                    grants permission on Google's screen. People who join a team do not use a Google account.</li>
                 <li><strong>Sync:</strong> For sync, the App requests
                     <code>https://www.googleapis.com/auth/drive.appdata</code>. It saves the App's data (lineups,
                     tactics boards, match records, and player rosters) to a hidden folder in your Google Drive that only
                     the App can use (appDataFolder).</li>
-                <li><strong>Team sharing:</strong> For team sharing, the App requests
-                    <code>https://www.googleapis.com/auth/drive.file</code>. It saves one team's data as a file in the
-                    sharer's own Google Drive and shares it, through Google Drive, only with the people the sharer
-                    approves. To approve a request to join, the sharer's App reads the requester's email address on
-                    the sharer's device. With this permission, the App can access only the files it created and the files you
-                    chose to open with it.</li>
+                <li><strong>Team sharing:</strong> For team sharing, the App asks only the Owner for
+                    <code>https://www.googleapis.com/auth/drive.file</code>, plus <code>openid</code> and
+                    <code>email</code> to recognize the account. It saves one team's data as a file in the Owner's own
+                    Google Drive and passes it, through the developer's relay server, only to the people the Owner
+                    approves. With this permission, the App can access only the files it created. The key for this
+                    permission is encrypted on the relay server and used only to read and write the team file. Email
+                    addresses are not stored.</li>
                 <li><strong>No access to your other files:</strong> The App cannot see your other files in Google
                     Drive.</li>
-                <li><strong>No developer server:</strong> Data is sent only between your device and Google Drive. It
-                    is not sent to any server operated by the developer, and the developer does not read it.</li>
+                <li><strong>Your data is not stored by the developer:</strong> Sync data is sent only between your
+                    device and Google Drive, never to a server operated by the developer. Team sharing data passes
+                    through the developer's relay server, which does not store it, and the developer does not read
+                    it.</li>
                 <li><strong>No other use:</strong> Data obtained through Google APIs is not used for advertising, is not
                     sold, and is not used to develop, improve, or train artificial intelligence or machine learning
                     models. The App does not use Google APIs to create sexual images or non-consensual intimate imagery
