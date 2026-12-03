@@ -168,6 +168,16 @@ summary::after { content: "＋"; color: var(--muted); }
 details[open] summary::after { content: "−"; }
 details > p { margin: 6px 0 0; color: #3a3a3c; font-size: 14px; }
 .footer { text-align: center; font-size: 12px; color: var(--muted); }
+/* 中継の流れで足した部品 */
+.phone .feat { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 6px; align-items: start; font-size: 9.5px; line-height: 1.45; }
+.phone .feat .ic { width: 20px; height: 20px; border-radius: 6px; background: #fbf0cf; border: 1px solid #e8cf86; color: #7a5a12; display: grid; place-items: center; font-size: 10px; font-weight: 700; }
+.phone .feat .sub { font-size: 8.5px; }
+.phone .qr { width: 96px; height: 96px; justify-self: center; background:
+  conic-gradient(from 90deg at 30% 30%, #111 25%, transparent 0) 0 0 / 16px 16px,
+  repeating-linear-gradient(45deg, #111 0 3px, #fff 3px 8px); border: 6px solid #fff; outline: 1px solid var(--scr-line); }
+.phone .opt { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 6px; align-items: center; font-size: 9.5px; }
+.phone .opt .sub { font-size: 8.5px; }
+.phone .radio.on { border: 4px solid var(--scr-black); }
 </style>
 </head>
 
@@ -176,30 +186,30 @@ details > p { margin: 6px 0 0; color: #3a3a3c; font-size: 14px; }
   <header>
     <p class="app">サッカーフォーメーションボード</p>
     <h1>チームの共有ガイド</h1>
-    <p class="lead">Google ドライブを使って、チームをコーチ・選手・保護者と共有します。</p>
+    <p class="lead">チームを、コーチ・選手・保護者と共有します。招かれた人は、名前を入れて依頼するだけです。</p>
   </header>
 
   <nav class="who" aria-label="手順を選ぶ">
     <a href="#owner"><b>オーナー</b><span>チームを共有する監督など<br>チームプランが必要</span></a>
-    <a href="#member"><b>招かれた人</b><span>コーチ・選手・保護者<br>無料</span></a>
+    <a href="#member"><b>招かれた人</b><span>コーチ・選手・保護者<br>無料・Google のアカウントは不要</span></a>
   </nav>
 
   <!-- しくみ -->
   <section class="panel" id="overview">
     <h2>しくみ</h2>
-    <div class="diagram" role="img" aria-label="オーナーの Google ドライブにチームのファイルを置き、編集の人と閲覧の人がそこから読む図">
-      <div class="node"><b>オーナー</b>チームプラン</div>
-      <div class="arrow">→</div>
-      <div class="node drive"><b>オーナーの Google ドライブ</b>チームのファイル</div>
-      <div class="arrow">→</div>
+    <div class="diagram" role="img" aria-label="チームのデータはオーナーの Google ドライブに置き、運営の中継を通して、編集の人と閲覧の人に届く図">
+      <div class="node drive"><b>オーナーの Google ドライブ</b>チームのデータ</div>
+      <div class="arrow">⇄</div>
+      <div class="node"><b>運営の中継</b>通すだけで、中身は保存しません</div>
+      <div class="arrow">⇄</div>
       <div class="members">
         <div class="node"><b>編集の人</b>下書きから一緒に作る</div>
         <div class="node"><b>閲覧の人</b>公開したものだけ見る</div>
       </div>
     </div>
     <div class="facts">
-      <span>運営はデータを預かりません</span>
-      <span>招かれた人は無料</span>
+      <span>データはオーナーのドライブに</span>
+      <span>招かれた人は無料・Google 不要</span>
       <span>選手名簿はいつも共有</span>
     </div>
   </section>
@@ -246,38 +256,53 @@ details > p { margin: 6px 0 0; color: #3a3a3c; font-size: 14px; }
         <div class="cap"><span class="n">2</span><div><b>共有のしかたを選ぶ</b><small>そのまま共有か、名簿だけで始めるか</small></div></div>
       </div>
 
+      <div class="card-step" id="owner-google">
+        <div class="phone app" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="appbar"><span class="x">‹</span>チームを共有</div>
+          <div class="body">
+            <b style="font-size:14px">共有を始めます</b>
+            <div class="feat"><span class="ic">✓</span><div><b>Google で、最初の1回だけ許可</b><div class="sub">チームのデータを置くドライブを、あなたが許可する</div></div></div>
+            <div class="feat"><span class="ic">★</span><div><b>このアプリのファイルにだけ触れる</b><div class="sub">ドライブのほかのファイルは見ない</div></div></div>
+            <div class="feat"><span class="ic">♥</span><div><b>参加する人は、Google が要らない</b><div class="sub">名前を入れて依頼し、あなたが承認する</div></div></div>
+            <div class="btn fill mark" data-label="押すと Google が開く">次へ</div>
+          </div>
+        </div>
+        <div class="cap"><span class="n">3</span><div><b>最初の1回だけ、Google で許可</b><small>許可すると、自動でアプリに戻ります。2回目からは出ません</small></div></div>
+      </div>
+
       <div class="card-step" id="owner-invite">
         <div class="phone app" aria-hidden="true">
           <div class="bar"></div>
-          <div class="appbar"><span class="x">‹</span>青葉FCの共有</div>
+          <div class="appbar"><span class="x">‹</span>チームを共有</div>
           <div class="body">
-            <div class="card">
-              <div class="stp"><span class="num">1</span><div><b>メンバーを招く</b>
-                <div class="btn fill mark" style="margin-top:5px">リンクを送る</div>
-                <div class="btn out" style="margin-top:5px">二次元コードを出す</div></div></div>
-              <div class="stp" style="margin-top:4px"><span class="num off">2</span><div class="sub"><b>依頼を承認する</b></div></div>
-              <div class="stp"><span class="num off">3</span><div class="sub"><b>見せたいものを公開する</b></div></div>
-            </div>
+            <div class="card"><b>青葉FC <span class="chip gold">共有中</span></b><div class="sub">まだ誰も承認していません</div></div>
+            <b style="font-size:11px">✅ チームの共有を始めました</b>
+            <div class="qr" aria-hidden="true"></div>
+            <div class="sub" style="text-align:center">相手のアプリの「招待で参加」で読み取る</div>
+            <div class="btn out mark">リンクを送る</div>
           </div>
         </div>
-        <div class="cap"><span class="n">3</span><div><b>招待のリンクを送る</b><small>LINE やメールで。アプリが入っていれば、リンクからアプリが開きます</small></div></div>
+        <div class="cap"><span class="n">4</span><div><b>招待のリンクか二次元コードを送る</b><small>LINE やメールで。会っているなら、二次元コードを読んでもらいます</small></div></div>
       </div>
 
       <div class="card-step" id="owner-approve">
         <div class="phone app" aria-hidden="true">
           <div class="bar"></div>
-          <div class="appbar"><span class="x">‹</span>青葉FCの共有</div>
+          <div class="appbar"><span class="x">‹</span>参加の依頼</div>
           <div class="body">
-            <b>承認待ち（1）</b>
+            <b style="font-size:12px">田中</b>
+            <div class="sub">たった今</div>
+            <div class="field mark" data-label="名前を直せる"><div class="lbl">チームでの名前</div>田中</div>
+            <div class="btns" style="margin-top:4px"><span class="btn" style="color:var(--scr-sub)">断る</span><span class="btn out">編集で承認</span><span class="btn fill">閲覧で承認</span></div>
             <div class="card">
-              <b style="font-size:12px">佐藤 蓮の父</b>
-              <div class="sub">sato@example.com</div>
-              <div class="field mark" data-label="名前を入れられる"><div class="lbl">チームでの名前</div>佐藤 蓮の父</div>
-              <div class="btns" style="margin-top:4px"><span class="btn" style="color:var(--scr-sub)">断る</span><span class="btn out">編集で承認</span><span class="btn fill">閲覧で承認</span></div>
+              <b style="font-size:9.5px">「田中」さんと同じ名前のメンバーがいます</b>
+              <div class="opt"><span class="radio on"></span><div><b>田中さんと入れ替える</b><div class="sub">機種変更のときに選びます</div></div></div>
+              <div class="opt"><span class="radio"></span><div><b>別の人として追加する</b></div></div>
             </div>
           </div>
         </div>
-        <div class="cap"><span class="n">4</span><div><b>名前を確かめて、編集か閲覧で承認</b><small>名前が届かない人は、ここで入れます</small></div></div>
+        <div class="cap"><span class="n">5</span><div><b>名前を確かめて、編集か閲覧で承認</b><small>承認すると、相手は自動で参加します。通知でも知らせます</small></div></div>
       </div>
 
       <div class="card-step" id="owner-publish">
@@ -292,7 +317,7 @@ details > p { margin: 6px 0 0; color: #3a3a3c; font-size: 14px; }
             <div class="btn fill mark">公開する</div>
           </div>
         </div>
-        <div class="cap"><span class="n">5</span><div><b>見せたいものを公開</b><small>閲覧の人には、公開したものだけが届きます</small></div></div>
+        <div class="cap"><span class="n">6</span><div><b>見せたいものを公開</b><small>閲覧の人には、公開したものだけが届きます</small></div></div>
       </div>
 
     </div>
@@ -315,7 +340,7 @@ details > p { margin: 6px 0 0; color: #3a3a3c; font-size: 14px; }
             <div class="sub">参加は無料です。</div>
           </div>
         </div>
-        <div class="cap"><span class="n">1</span><div><b>届いたリンクを開く</b><small>アプリが入っていれば、そのままアプリが開きます</small></div></div>
+        <div class="cap"><span class="n">1</span><div><b>届いたリンクを開く</b><small>二次元コードなら、アプリの［招待で参加］で読み取ります</small></div></div>
       </div>
 
       <div class="card-step" id="member-request">
@@ -323,103 +348,41 @@ details > p { margin: 6px 0 0; color: #3a3a3c; font-size: 14px; }
           <div class="bar"></div>
           <div class="appbar"><span class="x">‹</span>招待で参加</div>
           <div class="body">
-            <div class="mini"><span class="num">1</span>［参加する］を押す</div>
-            <div class="mini"><span class="num">2</span>オーナーが確認する</div>
-            <div class="mini"><span class="num">3</span>確認されたら、ホームの帯から入る</div>
-            <div class="field"><div class="lbl">招待のリンク</div>https://www.so-kuma.com/…</div>
-            <div class="field"><div class="lbl">チームでの名前</div>佐藤 蓮の父</div>
-            <div class="btn fill mark">参加する</div>
+            <div class="card"><b>青葉FC</b><div class="sub">に招待されています・参加は無料</div></div>
+            <div class="field mark" data-label="名前を入れる"><div class="lbl">チームでの名前（必須）</div>佐藤 蓮の父</div>
+            <div style="height:56px"></div>
+            <div class="btn fill">参加をお願いする</div>
+            <div class="sub" style="text-align:center">オーナーが承認すると参加できます。Google のアカウントは要りません</div>
           </div>
         </div>
-        <div class="cap"><span class="n">2</span><div><b>名前を入れて［参加する］</b><small>リンクはアプリに入っています</small></div></div>
-      </div>
-
-      <div class="card-step" id="member-google">
-        <div class="phone" aria-hidden="true">
-          <div class="bar"></div>
-          <div class="appbar"><span class="x">完了</span><span class="sub" style="font-weight:400">drive.google.com</span></div>
-          <div class="body">
-            <div class="gtitle">アクセス権が必要です</div>
-            <div class="gbox">メッセージ（省略可）</div>
-            <div class="gbtn mark" data-label="押す">アクセス権限をリクエスト</div>
-          </div>
-        </div>
-        <div class="cap"><span class="n">3</span><div><b>Google の画面で青いボタンを押す</b><small>iPhone は［アクセス権限をリクエスト］、Android は［アクセス権をリクエスト］</small></div></div>
+        <div class="cap"><span class="n">2</span><div><b>名前を入れて［参加をお願いする］</b><small>オーナーに見える名前です。誰か分かる名前にします</small></div></div>
       </div>
 
       <div class="card-step" id="member-wait">
         <div class="phone app" aria-hidden="true">
           <div class="bar"></div>
           <div class="body">
-            <div class="wait"><b>⏳ 青葉FC・オーナーの確認を待っています</b><div class="sub">オーナーが確認したら、押して参加します</div><span class="btn tonal mark">参加する</span></div>
-            <div class="ghost" style="background:#fff"></div><div class="ghost" style="background:#fff"></div>
+            <div class="wait"><b>⏳ 青葉FC・オーナーの確認を待っています</b><div class="sub">承認されると自動で参加できます</div><span class="btn tonal">参加をやめる</span></div>
+            <div class="ghost" style="background:#fff"></div><div class="ghost" style="background:#fff"></div><div class="ghost" style="background:#fff"></div>
           </div>
         </div>
-        <div class="cap"><span class="n">4</span><div><b>オーナーの確認を待つ</b><small>確認の連絡が届いたら、ホームの帯の［参加する］</small></div></div>
-      </div>
-
-      <div class="card-step" id="member-confirm">
-        <div class="phone app" aria-hidden="true">
-          <div class="bar"></div>
-          <div class="dim" style="height:16px"></div>
-          <div class="sheet" style="background:#fff">
-            <div class="grab"></div>
-            <b style="font-size:12.5px">最後に、参加を確定します</b>
-            <div class="mini"><span class="num">1</span>「アクセスを許可」を押す</div>
-            <div class="mini"><span class="num">2</span>チームのファイルを選ぶ</div>
-            <div class="mini"><span class="num">3</span>「挿入（または選択）」を押す</div>
-            <div class="gmock">
-              <div class="head"><span>Google の画面（見本）</span><span>押せません</span></div>
-              <div class="gfile"><span class="gthumb"></span><div style="font-size:9.5px">青葉FC</div></div>
-            </div>
-            <div class="btn fill mark" data-label="ここを押す">Google の画面を開く</div>
-          </div>
-        </div>
-        <div class="cap"><span class="n">5</span><div><b>いちばん下のボタンを押す</b><small>案内の中の見本は押せません</small></div></div>
-      </div>
-
-      <div class="card-step" id="member-allow">
-        <div class="phone" aria-hidden="true">
-          <div class="bar"></div>
-          <div class="appbar"><span class="sub" style="font-weight:400">accounts.google.com</span></div>
-          <div class="body">
-            <div class="gtitle">アクセスの確認</div>
-            <div class="sub">サッカーフォーメーションボードが、選んだファイルを使えるようにします。</div>
-            <div style="height:40px"></div>
-            <div class="gbtns"><span class="sub">キャンセル</span><span class="gbtn mark" data-label="押す" style="padding:5px 12px">アクセスを許可</span></div>
-          </div>
-        </div>
-        <div class="cap"><span class="n">6</span><div><b>［アクセスを許可］</b><small>参加に使ったアカウントで進めます</small></div></div>
-      </div>
-
-      <div class="card-step" id="member-pick">
-        <div class="phone" aria-hidden="true">
-          <div class="bar"></div>
-          <div class="appbar"><span class="x">キャンセル</span><span class="sub" style="font-weight:400">drive.google.com</span></div>
-          <div class="body">
-            <div class="gtitle">ファイルへのアクセス権の付与</div>
-            <div class="gfile mark" data-label="選ぶ"><span class="gthumb"></span><div style="font-size:10px">青葉FC</div></div>
-            <div style="height:50px"></div>
-            <div class="gbtns"><span class="sub">1個を選択中</span><span class="gbtn mark" data-label="押す" style="padding:5px 14px">挿入</span></div>
-          </div>
-        </div>
-        <div class="cap"><span class="n">7</span><div><b>ファイルを選んで［挿入］</b><small>編集の人は、（編集用）のファイルでもう1回</small></div></div>
+        <div class="cap"><span class="n">3</span><div><b>オーナーの承認を待つ</b><small>アプリを閉じていても大丈夫。承認されたら通知が届きます</small></div></div>
       </div>
 
       <div class="card-step" id="member-joined">
         <div class="phone app" aria-hidden="true">
           <div class="bar"></div>
           <div class="body">
-            <div class="row"><span class="uni"></span><div><b>チーム：青葉FC</b> <span class="chip grey">閲覧</span></div></div>
+            <div class="wait"><b>🎉 「青葉FC」に参加しました</b><div class="sub">公開されたものを見られます</div></div>
             <div class="card"><b>vs 緑ヶ丘SC</b><div class="sub">4-4-2 ・ 先発 11人</div><span class="chip green" style="justify-self:start">公開中</span></div>
             <div class="card"><b>あなたはどの選手？</b><div class="btns"><span class="btn tonal">あとで</span></div></div>
           </div>
         </div>
-        <div class="cap"><span class="n">8</span><div><b>参加できました</b><small>自分（お子さん）の選手を選びます</small></div></div>
+        <div class="cap"><span class="n">4</span><div><b>参加できました</b><small>自分（お子さん）の選手を選びます</small></div></div>
       </div>
 
     </div>
-    <p class="point">Google の画面では、<b>参加に使ったアカウント</b>で進めてください。</p>
+    <p class="point">機種を変えたら、新しい端末で招待のリンクを開き、<b>参加をお願いし直してください</b>。</p>
   </section>
 
   <!-- FAQ -->
@@ -428,35 +391,47 @@ details > p { margin: 6px 0 0; color: #3a3a3c; font-size: 14px; }
     <div class="faq">
       <details id="faq-app-not-open">
         <summary>リンクを開いても、アプリが開かない</summary>
-        <p>参加のページの［アプリで開く］を押してください。開かないときは［招待のリンクをコピー］を押し、アプリのチーム →［招待で参加］→［リンクを貼る］に貼ります。</p>
+        <p>参加のページの［アプリで開く］を押してください。アプリが入っていないときは、App Store か Google Play で入れてから、もう一度リンクを開きます。</p>
       </details>
-      <details id="faq-drive-permission">
-        <summary>Google ドライブのほかのファイルも見られませんか？</summary>
-        <p>見られません。アプリが扱えるのは、このアプリで作ったファイルと、参加のときに選んだチームのファイルだけです。</p>
+      <details id="faq-google-account">
+        <summary>（招かれた人）Google のアカウントは要る？</summary>
+        <p>要りません。名前を入れて［参加をお願いする］を押し、オーナーの承認を待つだけです。</p>
       </details>
       <details id="faq-not-approved">
-        <summary>ファイルが出ない／「まだ確認されていないようです」と出る</summary>
-        <p>まだオーナーが確認していないか、参加に使ったのと違うアカウントを選んでいます。確認の連絡が届いてから、参加に使ったアカウントで、もう一度［参加する］を押してください。</p>
+        <summary>（招かれた人）ずっと承認を待っている</summary>
+        <p>オーナーに、依頼が届いているかを聞いてください。依頼をやめるときは、ホームの帯の［参加をやめる］を押します。</p>
       </details>
-      <details id="faq-picker-button">
-        <summary>案内の中の青いボタンを押しても進まない</summary>
-        <p>案内の中の Google の画面は見本です。いちばん下の黒い［Google の画面を開く］を押してください。</p>
+      <details id="faq-new-phone">
+        <summary>（招かれた人）機種を変えた</summary>
+        <p>新しい端末で、もう一度招待のリンクを開き、参加をお願いし直してください。オーナーが承認するときに「入れ替える」を選ぶと、前の端末の分が外れます。</p>
       </details>
-      <details id="faq-login-again">
-        <summary>Google のログインをもう一度求められる</summary>
-        <p>アプリの中の Google の画面は、ブラウザとログインが別のことがあります。参加に使ったアカウントでログインしてください。</p>
+      <details id="faq-removed">
+        <summary>（招かれた人）「チームから外れました」と出た</summary>
+        <p>オーナーがあなたをチームから外したか、チームの共有をやめました。この端末のチームのデータは消えます。また参加するには、オーナーに招待してもらいます。</p>
       </details>
-      <details id="faq-request-not-arrived">
-        <summary>（オーナー）参加の依頼が届かない</summary>
-        <p>相手が Google の画面の青いボタン（iPhone は［アクセス権限をリクエスト］、Android は［アクセス権をリクエスト］）まで押したかを確かめてください。届くまで少しかかることがあります。</p>
+      <details id="faq-leave">
+        <summary>（招かれた人）チームから抜けたい</summary>
+        <p>チームのシートで、チームの行の › を押し、［チームから抜ける］を押します。この端末のチームのデータは消えます。自分だけのチームのデータは消えません。</p>
+      </details>
+      <details id="faq-drive-permission">
+        <summary>（オーナー）Google ドライブのほかのファイルも見られない？</summary>
+        <p>見られません。許可するのは、このアプリが作ったチームのファイルだけです。Google で許可するのは、最初の1回だけです。</p>
+      </details>
+      <details id="faq-replace">
+        <summary>（オーナー）「入れ替える」と「別の人として追加」の違いは？</summary>
+        <p>同じ名前のメンバーがいるときに出ます。同じ人が機種を変えたなら「入れ替える」で、前の端末の分が外れます。名前が同じ別の人なら「別の人として追加する」を選びます。</p>
       </details>
       <details id="faq-member-name">
-        <summary>（オーナー）相手の名前が出ない</summary>
-        <p>Android から参加する人などは、名前が届きません。承認するときに「チームでの名前」に入れてください。あとで［名前を直す］でも直せます。</p>
+        <summary>（オーナー）メンバーの名前を直したい</summary>
+        <p>承認するときに「チームでの名前」で直せます。あとからでも、共有の画面のメンバーの行から直せます。</p>
       </details>
       <details id="faq-roles">
         <summary>（オーナー）編集・閲覧を変えたい／メンバーを外したい</summary>
-        <p>チームのシートで、チームの行の › から共有の画面を開きます。メンバーの行の右のボタンから変えられます。</p>
+        <p>チームのシートで、チームの行の › から共有の画面を開きます。メンバーの行の右のボタンから変えられます。外した人の端末からは、チームのデータが消えます。</p>
+      </details>
+      <details id="faq-reauth">
+        <summary>（オーナー）「Google の許可が切れました」と出た</summary>
+        <p>［もう一度許可する］を押し、Google で許可し直してください。それまで、チームの共有は止まります。Google アカウントの設定でこのアプリの許可を外したときなどに出ます。</p>
       </details>
       <details id="faq-roster-only">
         <summary>（オーナー）「名簿だけで始める」とは？</summary>
@@ -464,23 +439,27 @@ details > p { margin: 6px 0 0; color: #3a3a3c; font-size: 14px; }
       </details>
       <details id="faq-stop">
         <summary>共有をやめたらどうなる？</summary>
-        <p>メンバーの端末からは、チームが外れます。そのまま共有したチームは、自分だけのチームに戻ります。名簿だけで始めた共有は、共有していたチームを自分のチームに残すか、残さないかを選べます。</p>
+        <p>メンバーには「チームから外れました」と届き、メンバーの端末からチームのデータが消えます。そのまま共有したチームは、オーナーの自分だけのチームに戻ります。名簿だけで始めた共有は、共有していたチームを残すか、残さないかを選べます。</p>
       </details>
-      <details id="faq-leave">
-        <summary>（招かれた人）チームから抜けたい</summary>
-        <p>チームのシートで、チームの行の › を押し、［チームから抜ける］を押します。抜けたあと、［オーナーに知らせる］で伝えてください。</p>
+      <details id="faq-paused">
+        <summary>チームプランが切れたら？</summary>
+        <p>共有は一時停止します。オーナーもメンバーも、最後の状態を見るだけになります。データは消えません。チームプランを再開すると、続きから使えます。</p>
+      </details>
+      <details id="faq-notify">
+        <summary>通知が届かない</summary>
+        <p>端末の設定で、このアプリの通知を許可してください。通知がなくても、アプリを開けば最新の状態になります。</p>
       </details>
       <details id="faq-data-location">
         <summary>データはどこにある？</summary>
-        <p>オーナーの Google ドライブです。ドライブでファイルを直接直したり消したりすると、共有が動かなくなります。</p>
+        <p>オーナーの Google ドライブです。メンバーとのやり取りは運営の中継を通りますが、中継はチームのデータを保存しません。ドライブでファイルを直接直したり消したりすると、共有が動かなくなります。詳しくは<a href="../privacy.html">プライバシーポリシー</a>をご覧ください。</p>
       </details>
       <details id="faq-price">
         <summary>料金は？</summary>
-        <p>チームプランが要るのはオーナーだけで、招かれた人は無料です。料金は、共有するチームを選ぶ画面に出ます（プレミアムの人は、次の申し込みの画面に差額が出ます）。チームプランが切れると共有は一時停止し、データは消えません。</p>
+        <p>チームプランが要るのはオーナーだけで、招かれた人は無料です。料金は、共有するチームを選ぶ画面に出ます（プレミアムの人は、次の申し込みの画面に差額が出ます）。</p>
       </details>
       <details id="faq-limits">
         <summary>何人まで招ける？</summary>
-        <p>1チームに、オーナーのほかに100人までです。</p>
+        <p>1チームに、オーナーを含めて100人までです。</p>
       </details>
     </div>
   </section>
