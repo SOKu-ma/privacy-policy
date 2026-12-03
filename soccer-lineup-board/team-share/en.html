@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Team Sharing Guide - Soccer Lineup Board</title>
+    <meta name="description" content="How to share a team with coaches, players, and parents using the Team plan in Soccer Lineup Board, plus answers to common questions.">
+    <link rel="canonical" href="https://www.so-kuma.com/privacy-policy/soccer-lineup-board/team-share/en.html">
+    <link rel="alternate" hreflang="ja" href="https://www.so-kuma.com/privacy-policy/soccer-lineup-board/team-share/ja.html">
+    <link rel="alternate" hreflang="en" href="https://www.so-kuma.com/privacy-policy/soccer-lineup-board/team-share/en.html">
+<style>
+/* アプリの明るいテーマに合わせる。手順は「画面のイメージ＋短い1行」のカードを順に並べ、文字は最小限にする */
+:root {
+  color-scheme: light;
+  --bg: #f2f2f7;          /* アプリの地（SkGrays.gray6） */
+  --paper: #ffffff;
+  --fg: #111111;
+  --muted: #6e6e73;
+  --line: #e5e5ea;        /* アプリの枠（SkGrays.gray5） */
+  --accent: #111111;      /* アプリの primary */
+  --gold: #d8a928;        /* チームプランの金 */
+  --gold-soft: #fbf3dc;
+  --link: #111111;
+  --scr-bg: #ffffff;
+  --scr-fg: #111111;
+  --scr-sub: #6e6e73;
+  --scr-line: #e5e5ea;
+  --scr-soft: #f2f2f7;
+  --scr-black: #111111;
+  --scr-green: #1f6b3a;
+  --g-blue: #1a73e8;
+  --g-frame: #f1f3f4;
+  --mark: #e0352b;
+  --frame: #d1d1d6;
+  --font-body: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); -webkit-font-smoothing: antialiased;
+  line-height: 1.7; font-size: 15px; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px;
+}
+.wrap { max-width: 920px; margin: 0 auto; display: grid; gap: 28px; }
+header { text-align: center; display: grid; gap: 4px; padding-top: 8px; }
+.app { font-size: 13px; color: var(--muted); margin: 0; }
+h1 { font-size: 26px; margin: 0; line-height: 1.35; text-wrap: balance; }
+.lead { margin: 0; color: var(--muted); }
+a { color: var(--link); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 自分はどっち？ */
+.who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.who a {
+  background: var(--paper); border-radius: 18px; padding: 16px 18px; text-decoration: none;
+  display: grid; gap: 2px; border: 1px solid var(--line);
+}
+.who a b { font-size: 17px; }
+.who a span { font-size: 13px; color: var(--muted); }
+.who a::after { content: "See the steps ↓"; font-size: 12px; font-weight: 700; margin-top: 6px; }
+@media (max-width: 520px) { .who { grid-template-columns: minmax(0, 1fr); } }
+
+section.panel { background: var(--paper); border-radius: 20px; padding: 24px clamp(16px, 4vw, 32px); display: grid; gap: 16px; min-width: 0; scroll-margin-top: 12px; }
+h2 { font-size: 20px; margin: 0; display: flex; align-items: center; gap: 8px; text-wrap: balance; }
+h2 .tag { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--gold-soft); color: #6b4f0c; }
+
+/* しくみ */
+.diagram { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1.2fr) auto minmax(0,1fr); gap: 8px; align-items: center; }
+.diagram .node { border: 1.5px solid var(--line); border-radius: 14px; padding: 10px; text-align: center; font-size: 12.5px; color: var(--muted); background: var(--paper); }
+.diagram .node b { display: block; font-size: 14px; color: var(--fg); }
+.diagram .node.drive { background: var(--gold-soft); border-color: var(--gold); }
+.diagram .arrow { color: var(--gold); font-weight: 700; }
+.diagram .members { display: grid; gap: 8px; }
+@media (max-width: 560px) { .diagram { grid-template-columns: minmax(0,1fr); } .diagram .arrow { transform: rotate(90deg); justify-self: center; } }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.facts span { background: var(--bg); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+
+/* 手順のカード：画面のイメージ＋番号＋短い1行 */
+.flow { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px 16px; justify-items: center; }
+.card-step { display: grid; gap: 10px; justify-items: center; width: 100%; max-width: 240px; }
+.cap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; width: 100%; }
+.cap .n { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--paper); display: grid; place-items: center; font-size: 12px; font-weight: 700; margin-top: 1px; }
+.cap b { display: block; font-size: 15px; line-height: 1.45; }
+.cap small { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+.point { background: var(--gold-soft); border-radius: 14px; padding: 10px 14px; font-size: 14px; text-align: center; }
+
+/* ---- スマホの画面のイメージ ---- */
+.phone {
+  width: 220px; max-width: 100%; border: 1px solid var(--frame); border-radius: 26px; box-shadow: 0 6px 18px rgba(0,0,0,.08); overflow: hidden;
+  background: var(--scr-bg); color: var(--scr-fg); font-size: 11px; line-height: 1.5; font-family: var(--font-body);
+  min-height: 300px;
+}
+.phone .bar { height: 18px; }
+.phone .appbar { display: flex; align-items: center; gap: 6px; padding: 4px 10px 8px; font-weight: 700; font-size: 12.5px; }
+.phone .appbar .x { color: var(--scr-sub); font-weight: 400; }
+.phone .body { padding: 0 10px 12px; display: grid; gap: 7px; }
+.phone .sub { color: var(--scr-sub); font-size: 10px; }
+.phone .row { border: 1px solid var(--scr-line); border-radius: 10px; padding: 7px 8px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px; align-items: center; }
+.phone .row.sel { border: 2px solid var(--scr-black); }
+.phone .radio { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--scr-sub); }
+.phone .row.sel .radio { border: 4px solid var(--scr-black); }
+.phone .uni { width: 18px; height: 18px; border-radius: 5px; background: #2f5fb3; }
+.phone .card { background: var(--scr-soft); border-radius: 10px; padding: 8px; display: grid; gap: 3px; }
+.phone .btn { border-radius: 999px; text-align: center; padding: 7px 8px; font-weight: 700; font-size: 11px; }
+.phone .btn.fill { background: var(--scr-black); color: var(--scr-bg); }
+.phone .btn.tonal { background: var(--scr-soft); color: var(--scr-fg); }
+.phone .btn.out { border: 1px solid var(--scr-line); }
+.phone .btns { display: flex; gap: 5px; }
+.phone .btns .btn { flex: 1 1 0; padding: 6px 2px; font-size: 9.5px; white-space: nowrap; }
+.phone .chip { display: inline-block; border-radius: 999px; padding: 1px 7px; font-size: 9.5px; font-weight: 700; }
+.phone .chip.gold { background: #f7ecd2; color: #7a5a12; }
+.phone .chip.green { background: #e2f2e8; color: var(--scr-green); }
+.phone .chip.grey { background: var(--scr-soft); color: var(--scr-sub); }
+.phone .num { width: 18px; height: 18px; border-radius: 50%; background: var(--scr-black); color: var(--scr-bg); display: grid; place-items: center; font-size: 10px; font-weight: 700; }
+.phone .num.off { background: var(--scr-line); color: var(--scr-sub); }
+.phone .stp { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px; align-items: start; }
+.phone .field { border: 1px solid var(--scr-line); border-radius: 8px; padding: 6px 8px; }
+.phone .field .lbl { font-size: 9px; color: var(--scr-sub); }
+.phone .sheet { border-top-left-radius: 14px; border-top-right-radius: 14px; box-shadow: 0 -2px 10px rgba(0,0,0,.12); padding: 6px 10px 12px; display: grid; gap: 7px; }
+.phone .grab { width: 30px; height: 3px; border-radius: 2px; background: var(--scr-line); margin: 0 auto 2px; }
+.phone .dim { background: #8a8d91; height: 46px; }
+.phone .banner { background: var(--scr-black); color: var(--scr-bg); border-radius: 12px; padding: 8px 10px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px; align-items: center; }
+.phone .banner .btn { background: var(--scr-bg); color: var(--scr-black); padding: 4px 10px; font-size: 10px; }
+.phone .ghost { height: 40px; border-radius: 10px; background: var(--scr-soft); }
+.phone .gmock { background: var(--g-frame); border: 1.5px dashed #b0b5ba; border-radius: 10px; padding: 7px; display: grid; gap: 5px; }
+.phone .gmock .head { display: flex; justify-content: space-between; font-size: 8.5px; color: var(--scr-sub); font-weight: 700; }
+.phone .gbtn { background: var(--g-blue); color: #fff; border-radius: 999px; text-align: center; padding: 5px; font-weight: 700; font-size: 10px; }
+.phone .gfile { background: #fff; border: 2px solid var(--g-blue); border-radius: 8px; padding: 5px 6px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; align-items: center; }
+.phone .gthumb { width: 22px; height: 26px; border-radius: 3px; background: #dfe8f7; }
+.phone .gtitle { font-size: 13px; }
+.phone .gbox { border: 1px solid #c4c7c5; border-radius: 6px; padding: 8px; color: var(--scr-sub); min-height: 34px; }
+.mark { outline: 2.5px solid var(--mark); outline-offset: 2px; position: relative; }
+.mark[data-label] { margin-top: 14px; }
+.mark[data-label]::after {
+  content: attr(data-label); position: absolute; right: -2px; top: -17px; background: var(--mark); color: #fff;
+  font-size: 8.5px; font-weight: 700; padding: 0 5px; border-radius: 4px; white-space: nowrap;
+}
+
+/* アプリの画面は、シミュレータの見た目（灰色の地に白い面、黒い丸ボタン）に寄せる */
+.phone.app { background: var(--scr-soft); }
+.phone.app .card, .phone.app .row, .phone.app .field { background: #fff; }
+.phone.app .card { border: 1px solid var(--scr-line); }
+.phone .seg { display: flex; border: 1px solid var(--scr-black); border-radius: 999px; overflow: hidden; }
+.phone .seg span { flex: 1 1 0; text-align: center; padding: 4px 2px; font-weight: 700; font-size: 9.5px; white-space: nowrap; }
+.phone .seg .on { background: var(--scr-black); color: #fff; }
+.phone .note { text-align: center; font-size: 9px; color: var(--scr-sub); font-weight: 700; }
+.phone .wait { background: #fff; border: 1px solid var(--scr-line); border-radius: 12px; padding: 8px 10px; display: grid; gap: 2px; }
+.phone .wait .btn { justify-self: start; padding: 3px 10px; font-size: 10px; }
+.phone .sheetbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.phone .sheetbtns .btn { padding: 5px 2px; font-size: 9.5px; white-space: nowrap; }
+.phone .sheetbtns .wide { grid-column: 1 / -1; }
+.phone .trow { background: #fff; border: 1px solid var(--scr-line); border-radius: 10px; padding: 6px 8px; display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 7px; align-items: center; }
+.phone .trow .chev { color: var(--scr-sub); }
+.phone .sec { font-size: 9px; color: var(--scr-sub); font-weight: 700; }
+.phone .mini { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 5px; align-items: center; font-size: 9.5px; font-weight: 700; }
+.phone .mini .num { width: 14px; height: 14px; font-size: 8.5px; }
+.phone .web { text-align: center; display: grid; gap: 6px; padding: 8px 10px 12px; }
+.phone .web .big { font-size: 15px; font-weight: 800; }
+.phone .gbtns { display: flex; justify-content: flex-end; gap: 6px; align-items: center; }
+
+/* FAQ */
+.faq { display: grid; gap: 0; }
+details { border-top: 1px solid var(--line); padding: 12px 0; }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 700; list-style: none; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "＋"; color: var(--muted); }
+details[open] summary::after { content: "−"; }
+details > p { margin: 6px 0 0; color: #3a3a3c; font-size: 14px; }
+.footer { text-align: center; font-size: 12px; color: var(--muted); }
+/* 中継の流れで足した部品 */
+.phone .feat { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 6px; align-items: start; font-size: 9.5px; line-height: 1.45; }
+.phone .feat .ic { width: 20px; height: 20px; border-radius: 6px; background: #fbf0cf; border: 1px solid #e8cf86; color: #7a5a12; display: grid; place-items: center; font-size: 10px; font-weight: 700; }
+.phone .feat .sub { font-size: 8.5px; }
+.phone .qr { width: 96px; height: 96px; justify-self: center; background:
+  conic-gradient(from 90deg at 30% 30%, #111 25%, transparent 0) 0 0 / 16px 16px,
+  repeating-linear-gradient(45deg, #111 0 3px, #fff 3px 8px); border: 6px solid #fff; outline: 1px solid var(--scr-line); }
+.phone .opt { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 6px; align-items: center; font-size: 9.5px; }
+.phone .opt .sub { font-size: 8.5px; }
+.phone .radio.on { border: 4px solid var(--scr-black); }
+.lang { margin: 4px 0 0; font-size: 13px; }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <header>
+    <p class="app">Soccer Lineup Board</p>
+    <h1>Team Sharing Guide</h1>
+    <p class="lead">Share your team with coaches, players, and parents. Invited people just enter their name and ask to join.</p>
+    <p class="lang"><a href="ja.html" hreflang="ja" lang="ja">日本語</a></p>
+  </header>
+
+  <nav class="who" aria-label="Choose your steps">
+    <a href="#owner"><b>Owner</b><span>The manager or coach who shares the team<br>Needs the Team plan</span></a>
+    <a href="#member"><b>Invited people</b><span>Coaches, players, and parents<br>Free · No Google account needed</span></a>
+  </nav>
+
+  <!-- How it works -->
+  <section class="panel" id="overview">
+    <h2>How it works</h2>
+    <div class="diagram" role="img" aria-label="The team data stays in the owner's Google Drive and reaches editors and viewers through our relay">
+      <div class="node drive"><b>Owner's Google Drive</b>Team data</div>
+      <div class="arrow">⇄</div>
+      <div class="node"><b>Our relay</b>Passes data along without storing it</div>
+      <div class="arrow">⇄</div>
+      <div class="members">
+        <div class="node"><b>Editors</b>Work on drafts together</div>
+        <div class="node"><b>Viewers</b>See only what you publish</div>
+      </div>
+    </div>
+    <div class="facts">
+      <span>Data stays in the owner's Drive</span>
+      <span>Free for invited people · No Google needed</span>
+      <span>The player list is always shared</span>
+    </div>
+  </section>
+
+  <!-- Owner -->
+  <section class="panel" id="owner">
+    <h2>Owner <span class="tag">Team plan</span></h2>
+    <p class="point">To share a team, the owner needs the <b>Team plan</b> (paid, and includes everything in Premium). Joining is free for invited people.</p>
+    <div class="flow">
+
+      <div class="card-step" id="owner-start">
+        <div class="phone app" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="dim" style="height:22px"></div>
+          <div class="sheet" style="background:#fff">
+            <div class="grab"></div>
+            <b style="font-size:13px">Teams</b>
+            <div class="sec">Only your teams</div>
+            <div class="trow"><span class="uni"></span><b>Riverside FC</b><span class="chev">›</span></div>
+            <div class="sec">Shared teams</div>
+            <div class="trow"><span class="uni" style="background:#d1d1d6"></span><b>Hillside SC <span class="chip grey">Viewer</span></b><span class="chev">›</span></div>
+            <div class="sheetbtns">
+              <span class="btn out mark">Share team</span><span class="btn out">Join with an invite</span>
+              <span class="btn fill wide">＋ Add another team</span>
+            </div>
+          </div>
+        </div>
+        <div class="cap"><span class="n">1</span><div><b>Tap “Share team”</b><small>Tap the team name on the home screen to open this sheet</small></div></div>
+      </div>
+
+      <div class="card-step" id="owner-pick">
+        <div class="phone app" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="appbar"><span class="x">‹</span>Choose a team to share</div>
+          <div class="body">
+            <div class="row sel"><span class="radio"></span><div><b>Riverside FC</b><div class="sub">3 lineups · 18 players</div></div></div>
+            <b style="font-size:10.5px">How do you want to share?</b>
+            <div class="seg mark"><span class="on" style="white-space:normal">Share as is</span><span style="white-space:normal">Start with the roster only</span></div>
+            <div class="card"><b>What members receive</b><div class="sub">Always: team name, kit and player list</div><div class="sub">Only when published: formations and more</div></div>
+            <div class="note">A Team plan feature</div>
+            <div class="btn fill">Share Riverside FC</div>
+          </div>
+        </div>
+        <div class="cap"><span class="n">2</span><div><b>Choose how to share</b><small>Share the team as is, or start with the roster only</small></div></div>
+      </div>
+
+      <div class="card-step" id="owner-google">
+        <div class="phone app" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="appbar"><span class="x">‹</span>Share team</div>
+          <div class="body">
+            <b style="font-size:14px">Start sharing</b>
+            <div class="feat"><span class="ic">✓</span><div><b>Allow Google just once</b><div class="sub">You allow the Drive that will hold the team data</div></div></div>
+            <div class="feat"><span class="ic">★</span><div><b>Only touches this app’s files</b><div class="sub">Your other Drive files stay private</div></div></div>
+            <div class="feat"><span class="ic">♥</span><div><b>Members don’t need Google</b><div class="sub">They send their name and you approve</div></div></div>
+            <div class="btn fill mark" data-label="Opens Google">Next</div>
+          </div>
+        </div>
+        <div class="cap"><span class="n">3</span><div><b>Allow Google, just the first time</b><small>You come back to the app automatically. You won’t see this again</small></div></div>
+      </div>
+
+      <div class="card-step" id="owner-invite">
+        <div class="phone app" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="appbar"><span class="x">‹</span>Share team</div>
+          <div class="body">
+            <div class="card"><b>Riverside FC <span class="chip gold">Shared</span></b><div class="sub">No one approved yet</div></div>
+            <b style="font-size:11px">✅ Team sharing started</b>
+            <div class="qr" aria-hidden="true"></div>
+            <div class="sub" style="text-align:center">Scan with “Join with an invite” in their app</div>
+            <div class="btn out mark">Send link</div>
+          </div>
+        </div>
+        <div class="cap"><span class="n">4</span><div><b>Send the invite link or QR code</b><small>Send the link by text or email. If you’re together, let them scan the QR code</small></div></div>
+      </div>
+
+      <div class="card-step" id="owner-approve">
+        <div class="phone app" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="appbar"><span class="x">‹</span>Join requests</div>
+          <div class="body">
+            <b style="font-size:12px">Alex</b>
+            <div class="sub">just now</div>
+            <div class="field mark" data-label="Edit the name"><div class="lbl">Name on the team</div>Alex</div>
+            <div class="sheetbtns" style="margin-top:4px"><span class="btn out">Approve as Editor</span><span class="btn fill">Approve as Viewer</span><span class="btn wide" style="color:var(--scr-sub)">Decline</span></div>
+            <div class="card">
+              <b style="font-size:9.5px">A member named “Alex” already exists</b>
+              <div class="opt"><span class="radio on"></span><div><b>Replace Alex</b><div class="sub">Choose this when someone changed phones</div></div></div>
+              <div class="opt"><span class="radio"></span><div><b>Add as a different person</b></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="cap"><span class="n">5</span><div><b>Check the name, then approve as Editor or Viewer</b><small>They join automatically and get a notification</small></div></div>
+      </div>
+
+      <div class="card-step" id="owner-publish">
+        <div class="phone app" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="dim"></div>
+          <div class="sheet" style="background:#fff">
+            <div class="grab"></div>
+            <b style="font-size:12.5px">What they see</b>
+            <div class="card"><b>vs Hillside SC</b><div class="sub">4-4-2 · 11 starters · 5 subs</div></div>
+            <div class="sub">Goes to 3 viewers</div>
+            <div class="btn fill mark">Publish</div>
+          </div>
+        </div>
+        <div class="cap"><span class="n">6</span><div><b>Publish what you want them to see</b><small>Viewers get only what you publish</small></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Invited people -->
+  <section class="panel" id="member">
+    <h2>Invited people <span class="tag">Free</span></h2>
+    <div class="flow">
+
+      <div class="card-step" id="member-open">
+        <div class="phone" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="appbar"><span class="sub" style="font-weight:400">www.so-kuma.com</span></div>
+          <div class="web">
+            <div class="sub">Team invite</div>
+            <div class="big">Riverside FC</div>
+            <div class="btn fill mark">Open in the app</div>
+            <div class="btns"><span class="btn tonal">App Store</span><span class="btn tonal">Google Play</span></div>
+            <div class="sub">Joining is free.</div>
+          </div>
+        </div>
+        <div class="cap"><span class="n">1</span><div><b>Open the link you received</b><small>Got a QR code? Scan it with “Join with an invite” in the app</small></div></div>
+      </div>
+
+      <div class="card-step" id="member-request">
+        <div class="phone app" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="appbar"><span class="x">‹</span>Join with an invite</div>
+          <div class="body">
+            <div class="card"><b>Riverside FC</b><div class="sub">You're invited · Joining is free</div></div>
+            <div class="field mark" data-label="Enter your name"><div class="lbl">Your name on the team (required)</div>Sam's dad</div>
+            <div style="height:56px"></div>
+            <div class="btn fill">Ask to join</div>
+            <div class="sub" style="text-align:center">You can join once the owner confirms. No Google account needed</div>
+          </div>
+        </div>
+        <div class="cap"><span class="n">2</span><div><b>Enter your name and tap “Ask to join”</b><small>The owner sees this name, so use one they will recognize</small></div></div>
+      </div>
+
+      <div class="card-step" id="member-wait">
+        <div class="phone app" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="body">
+            <div class="wait"><b>⏳ Riverside FC · Waiting for the owner to confirm</b><div class="sub">You’ll join automatically once confirmed</div><span class="btn tonal">Cancel request</span></div>
+            <div class="ghost" style="background:#fff"></div><div class="ghost" style="background:#fff"></div><div class="ghost" style="background:#fff"></div>
+          </div>
+        </div>
+        <div class="cap"><span class="n">3</span><div><b>Wait for the owner to confirm</b><small>You can close the app. You’ll get a notification once you’re in</small></div></div>
+      </div>
+
+      <div class="card-step" id="member-joined">
+        <div class="phone app" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="body">
+            <div class="wait"><b>🎉 You joined “Riverside FC”</b><div class="sub">You can see what the owner has published</div></div>
+            <div class="card"><b>vs Hillside SC</b><div class="sub">4-4-2 · 11 starters</div><span class="chip green" style="justify-self:start">Published</span></div>
+            <div class="card"><b>Which player are you?</b><div class="btns"><span class="btn tonal">Later</span></div></div>
+          </div>
+        </div>
+        <div class="cap"><span class="n">4</span><div><b>You’re in</b><small>Pick your player (or your child’s)</small></div></div>
+      </div>
+
+    </div>
+    <p class="point">Got a new phone? Open the invite link on the new phone and <b>ask to join again</b>.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="panel" id="faq">
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details id="faq-app-not-open">
+        <summary>The app doesn’t open when I tap the link</summary>
+        <p>Tap “Open in the app” on the invite page. If you don’t have the app yet, install it from the App Store or Google Play, then open the link again.</p>
+      </details>
+      <details id="faq-google-account">
+        <summary>(Invited people) Do I need a Google account?</summary>
+        <p>No. Just enter your name, tap “Ask to join,” and wait for the owner to confirm.</p>
+      </details>
+      <details id="faq-not-approved">
+        <summary>(Invited people) I’ve been waiting a long time</summary>
+        <p>Check with the owner that your request came through. To withdraw it, tap “Cancel request” on the banner on the home screen.</p>
+      </details>
+      <details id="faq-new-phone">
+        <summary>(Invited people) I got a new phone</summary>
+        <p>Open the invite link again on the new phone and ask to join again. If the owner chooses “Replace” when confirming, your old phone is removed from the team.</p>
+      </details>
+      <details id="faq-removed">
+        <summary>(Invited people) The app says I was removed from the team</summary>
+        <p>The owner either removed you or stopped sharing the team. The team data on this device is deleted. To join again, ask the owner for a new invite.</p>
+      </details>
+      <details id="faq-leave">
+        <summary>(Invited people) How do I leave a team?</summary>
+        <p>In the Teams sheet, tap › on the team’s row, then tap “Leave team.” The team data on this device is deleted. Your own teams are not affected.</p>
+      </details>
+      <details id="faq-drive-permission">
+        <summary>(Owner) Can the app see my other Google Drive files?</summary>
+        <p>No. You only give access to the team files this app creates, and you only need to allow it once.</p>
+      </details>
+      <details id="faq-replace">
+        <summary>(Owner) What’s the difference between “Replace” and “Add as a different person”?</summary>
+        <p>You see this choice when someone with the same name is already in the team. If it’s the same person on a new phone, choose “Replace” and their old phone is removed. If it’s someone else with the same name, choose “Add as a different person.”</p>
+      </details>
+      <details id="faq-member-name">
+        <summary>(Owner) How do I change a member’s name?</summary>
+        <p>You can edit “Name on the team” when you approve them. You can also change it later from the member’s row on the sharing screen.</p>
+      </details>
+      <details id="faq-roles">
+        <summary>(Owner) How do I switch Editor and Viewer, or remove someone?</summary>
+        <p>In the Teams sheet, tap › on the team’s row to open the sharing screen, then use the button on the right of the member’s row. When you remove someone, the team data is deleted from their device.</p>
+      </details>
+      <details id="faq-reauth">
+        <summary>(Owner) The app says my Google permission expired</summary>
+        <p>Tap “Allow again” and allow access on Google’s screen. Sharing is paused until you do. This happens, for example, when you remove this app’s access in your Google Account settings.</p>
+      </details>
+      <details id="faq-roster-only">
+        <summary>(Owner) What does “Start with the roster only” do?</summary>
+        <p>Your original team stays in your own teams, and a new team with only the name, kit, and player list is shared. Lineups and match records are not copied.</p>
+      </details>
+      <details id="faq-stop">
+        <summary>What happens when I stop sharing?</summary>
+        <p>Members are told they’re no longer in the team, and the team data is deleted from their devices. A team you shared as is goes back to your own teams. If you started with the roster only, you can choose whether to keep the shared team.</p>
+      </details>
+      <details id="faq-paused">
+        <summary>What if the Team plan ends?</summary>
+        <p>Sharing is paused, and the owner and members can only view the last version. No data is deleted. When you restart the Team plan, you pick up where you left off.</p>
+      </details>
+      <details id="faq-notify">
+        <summary>I’m not getting notifications</summary>
+        <p>Allow notifications for this app in your device settings. Even without notifications, the app shows the latest when you open it.</p>
+      </details>
+      <details id="faq-data-location">
+        <summary>Where is the data kept?</summary>
+        <p>In the owner’s Google Drive. Data going to and from members passes through our relay, but the relay doesn’t store the team data. Editing or deleting the file directly in Drive will stop sharing from working. See the <a href="../privacy.html#en">Privacy Policy</a> for details.</p>
+      </details>
+      <details id="faq-price">
+        <summary>How much does it cost?</summary>
+        <p>Only the owner needs the Team plan. It’s free for invited people. The price is shown on the screen where you choose a team to share (if you have Premium, the next screen shows the difference).</p>
+      </details>
+      <details id="faq-limits">
+        <summary>How many people can I invite?</summary>
+        <p>Up to 100 people per team, including the owner.</p>
+      </details>
+    </div>
+  </section>
+
+  <p class="footer">Screens are for illustration and may look slightly different in the app.<br>© SO-KUMA Labs</p>
+</div>
+<script>
+// When opened with an anchor to an FAQ item, open that item
+(function () {
+  function openHash() {
+    var id = location.hash.slice(1);
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  }
+  openHash();
+  window.addEventListener('hashchange', openHash);
+})();
+</script>
+</body>
+
+</html>
