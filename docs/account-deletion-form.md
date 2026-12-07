@@ -5,7 +5,7 @@
 - 関連ページ: `batting-log/account-deletion.html`
 - 関連スクリプト: `scripts/account-deletion-form/create-account-deletion-form.gs`
 - 現在のフォームURL: https://forms.gle/xK3sR8Sy6kxXutg77
-- 現在の問い合わせメールアドレス: `sokumaeng2020@gmail.com`
+- 現在の問い合わせメールアドレス: `support@so-kuma.com`
 
 ## 作成手順
 
