@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>チームの共有ガイド - サッカーフォーメーションボード</title>
+    <meta name="description" content="サッカーフォーメーションボードのチームプランで、チームをコーチ・選手・保護者と共有する手順とよくある質問。">
+    <link rel="canonical" href="https://www.so-kuma.com/privacy-policy/soccer-lineup-board/team-share/ja.html">
+    <link rel="alternate" hreflang="ja" href="https://www.so-kuma.com/privacy-policy/soccer-lineup-board/team-share/ja.html">
+    <link rel="alternate" hreflang="en" href="https://www.so-kuma.com/privacy-policy/soccer-lineup-board/team-share/en.html">
+<style>
+/* アプリの明るいテーマに合わせる。手順は「画面のイメージ＋短い1行」のカードを順に並べ、文字は最小限にする */
+:root {
+  color-scheme: light;
+  --bg: #f2f2f7;          /* アプリの地（SkGrays.gray6） */
+  --paper: #ffffff;
+  --fg: #111111;
+  --muted: #6e6e73;
+  --line: #e5e5ea;        /* アプリの枠（SkGrays.gray5） */
+  --accent: #111111;      /* アプリの primary */
+  --gold: #d8a928;        /* チームプランの金 */
+  --gold-soft: #fbf3dc;
+  --link: #111111;
+  --scr-bg: #ffffff;
+  --scr-fg: #111111;
+  --scr-sub: #6e6e73;
+  --scr-line: #e5e5ea;
+  --scr-soft: #f2f2f7;
+  --scr-black: #111111;
+  --scr-green: #1f6b3a;
+  --g-blue: #1a73e8;
+  --g-frame: #f1f3f4;
+  --mark: #e0352b;
+  --frame: #d1d1d6;
+  --font-body: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); -webkit-font-smoothing: antialiased;
+  line-height: 1.7; font-size: 15px; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px;
+}
+.wrap { max-width: 920px; margin: 0 auto; display: grid; gap: 28px; }
+header { text-align: center; display: grid; gap: 4px; padding-top: 8px; }
+.app { font-size: 13px; color: var(--muted); margin: 0; }
+h1 { font-size: 26px; margin: 0; line-height: 1.35; text-wrap: balance; }
+.lead { margin: 0; color: var(--muted); }
+a { color: var(--link); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 自分はどっち？ */
+.who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.who a {
+  background: var(--paper); border-radius: 18px; padding: 16px 18px; text-decoration: none;
+  display: grid; gap: 2px; border: 1px solid var(--line);
+}
+.who a b { font-size: 17px; }
+.who a span { font-size: 13px; color: var(--muted); }
+.who a::after { content: "手順を見る ↓"; font-size: 12px; font-weight: 700; margin-top: 6px; }
+@media (max-width: 520px) { .who { grid-template-columns: minmax(0, 1fr); } }
+
+section.panel { background: var(--paper); border-radius: 20px; padding: 24px clamp(16px, 4vw, 32px); display: grid; gap: 16px; min-width: 0; scroll-margin-top: 12px; }
+h2 { font-size: 20px; margin: 0; display: flex; align-items: center; gap: 8px; text-wrap: balance; }
+h2 .tag { font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--gold-soft); color: #6b4f0c; }
+
+/* しくみ */
+.diagram { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1.2fr) auto minmax(0,1fr); gap: 8px; align-items: center; }
+.diagram .node { border: 1.5px solid var(--line); border-radius: 14px; padding: 10px; text-align: center; font-size: 12.5px; color: var(--muted); background: var(--paper); }
+.diagram .node b { display: block; font-size: 14px; color: var(--fg); }
+.diagram .node.drive { background: var(--gold-soft); border-color: var(--gold); }
+.diagram .arrow { color: var(--gold); font-weight: 700; }
+.diagram .members { display: grid; gap: 8px; }
+@media (max-width: 560px) { .diagram { grid-template-columns: minmax(0,1fr); } .diagram .arrow { transform: rotate(90deg); justify-self: center; } }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.facts span { background: var(--bg); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+
+/* 手順のカード：画面のイメージ＋番号＋短い1行 */
+.flow { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px 16px; justify-items: center; }
+.card-step { display: grid; gap: 10px; justify-items: center; width: 100%; max-width: 240px; }
+.cap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: start; width: 100%; }
+.cap .n { width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: var(--paper); display: grid; place-items: center; font-size: 12px; font-weight: 700; margin-top: 1px; }
+.cap b { display: block; font-size: 15px; line-height: 1.45; }
+.cap small { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+.point { background: var(--gold-soft); border-radius: 14px; padding: 10px 14px; font-size: 14px; text-align: center; }
+
+/* ---- スマホの画面のイメージ ---- */
+.phone {
+  width: 220px; max-width: 100%; border: 1px solid var(--frame); border-radius: 26px; box-shadow: 0 6px 18px rgba(0,0,0,.08); overflow: hidden;
+  background: var(--scr-bg); color: var(--scr-fg); font-size: 11px; line-height: 1.5; font-family: var(--font-body);
+  min-height: 300px;
+}
+.phone .bar { height: 18px; }
+.phone .appbar { display: flex; align-items: center; gap: 6px; padding: 4px 10px 8px; font-weight: 700; font-size: 12.5px; }
+.phone .appbar .x { color: var(--scr-sub); font-weight: 400; }
+.phone .body { padding: 0 10px 12px; display: grid; gap: 7px; }
+.phone .sub { color: var(--scr-sub); font-size: 10px; }
+.phone .row { border: 1px solid var(--scr-line); border-radius: 10px; padding: 7px 8px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px; align-items: center; }
+.phone .row.sel { border: 2px solid var(--scr-black); }
+.phone .radio { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--scr-sub); }
+.phone .row.sel .radio { border: 4px solid var(--scr-black); }
+.phone .uni { width: 18px; height: 18px; border-radius: 5px; background: #2f5fb3; }
+.phone .card { background: var(--scr-soft); border-radius: 10px; padding: 8px; display: grid; gap: 3px; }
+.phone .btn { border-radius: 999px; text-align: center; padding: 7px 8px; font-weight: 700; font-size: 11px; }
+.phone .btn.fill { background: var(--scr-black); color: var(--scr-bg); }
+.phone .btn.tonal { background: var(--scr-soft); color: var(--scr-fg); }
+.phone .btn.out { border: 1px solid var(--scr-line); }
+.phone .btns { display: flex; gap: 5px; }
+.phone .btns .btn { flex: 1 1 0; padding: 6px 2px; font-size: 9.5px; white-space: nowrap; }
+.phone .chip { display: inline-block; border-radius: 999px; padding: 1px 7px; font-size: 9.5px; font-weight: 700; }
+.phone .chip.gold { background: #f7ecd2; color: #7a5a12; }
+.phone .chip.green { background: #e2f2e8; color: var(--scr-green); }
+.phone .chip.grey { background: var(--scr-soft); color: var(--scr-sub); }
+.phone .num { width: 18px; height: 18px; border-radius: 50%; background: var(--scr-black); color: var(--scr-bg); display: grid; place-items: center; font-size: 10px; font-weight: 700; }
+.phone .num.off { background: var(--scr-line); color: var(--scr-sub); }
+.phone .stp { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px; align-items: start; }
+.phone .field { border: 1px solid var(--scr-line); border-radius: 8px; padding: 6px 8px; }
+.phone .field .lbl { font-size: 9px; color: var(--scr-sub); }
+.phone .sheet { border-top-left-radius: 14px; border-top-right-radius: 14px; box-shadow: 0 -2px 10px rgba(0,0,0,.12); padding: 6px 10px 12px; display: grid; gap: 7px; }
+.phone .grab { width: 30px; height: 3px; border-radius: 2px; background: var(--scr-line); margin: 0 auto 2px; }
+.phone .dim { background: #8a8d91; height: 46px; }
+.phone .banner { background: var(--scr-black); color: var(--scr-bg); border-radius: 12px; padding: 8px 10px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px; align-items: center; }
+.phone .banner .btn { background: var(--scr-bg); color: var(--scr-black); padding: 4px 10px; font-size: 10px; }
+.phone .ghost { height: 40px; border-radius: 10px; background: var(--scr-soft); }
+.phone .gmock { background: var(--g-frame); border: 1.5px dashed #b0b5ba; border-radius: 10px; padding: 7px; display: grid; gap: 5px; }
+.phone .gmock .head { display: flex; justify-content: space-between; font-size: 8.5px; color: var(--scr-sub); font-weight: 700; }
+.phone .gbtn { background: var(--g-blue); color: #fff; border-radius: 999px; text-align: center; padding: 5px; font-weight: 700; font-size: 10px; }
+.phone .gfile { background: #fff; border: 2px solid var(--g-blue); border-radius: 8px; padding: 5px 6px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; align-items: center; }
+.phone .gthumb { width: 22px; height: 26px; border-radius: 3px; background: #dfe8f7; }
+.phone .gtitle { font-size: 13px; }
+.phone .gbox { border: 1px solid #c4c7c5; border-radius: 6px; padding: 8px; color: var(--scr-sub); min-height: 34px; }
+.mark { outline: 2.5px solid var(--mark); outline-offset: 2px; position: relative; }
+.mark[data-label] { margin-top: 14px; }
+.mark[data-label]::after {
+  content: attr(data-label); position: absolute; right: -2px; top: -17px; background: var(--mark); color: #fff;
+  font-size: 8.5px; font-weight: 700; padding: 0 5px; border-radius: 4px; white-space: nowrap;
+}
+
+/* アプリの画面は、シミュレータの見た目（灰色の地に白い面、黒い丸ボタン）に寄せる */
+.phone.app { background: var(--scr-soft); }
+.phone.app .card, .phone.app .row, .phone.app .field { background: #fff; }
+.phone.app .card { border: 1px solid var(--scr-line); }
+.phone .seg { display: flex; border: 1px solid var(--scr-black); border-radius: 999px; overflow: hidden; }
+.phone .seg span { flex: 1 1 0; text-align: center; padding: 4px 2px; font-weight: 700; font-size: 9.5px; white-space: nowrap; }
+.phone .seg .on { background: var(--scr-black); color: #fff; }
+.phone .note { text-align: center; font-size: 9px; color: var(--scr-sub); font-weight: 700; }
+.phone .wait { background: #fff; border: 1px solid var(--scr-line); border-radius: 12px; padding: 8px 10px; display: grid; gap: 2px; }
+.phone .wait .btn { justify-self: start; padding: 3px 10px; font-size: 10px; }
+.phone .sheetbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.phone .sheetbtns .btn { padding: 5px 2px; font-size: 9.5px; white-space: nowrap; }
+.phone .sheetbtns .wide { grid-column: 1 / -1; }
+.phone .trow { background: #fff; border: 1px solid var(--scr-line); border-radius: 10px; padding: 6px 8px; display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 7px; align-items: center; }
+.phone .trow .chev { color: var(--scr-sub); }
+.phone .sec { font-size: 9px; color: var(--scr-sub); font-weight: 700; }
+.phone .mini { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 5px; align-items: center; font-size: 9.5px; font-weight: 700; }
+.phone .mini .num { width: 14px; height: 14px; font-size: 8.5px; }
+.phone .web { text-align: center; display: grid; gap: 6px; padding: 8px 10px 12px; }
+.phone .web .big { font-size: 15px; font-weight: 800; }
+.phone .gbtns { display: flex; justify-content: flex-end; gap: 6px; align-items: center; }
+
+/* FAQ */
+.faq { display: grid; gap: 0; }
+details { border-top: 1px solid var(--line); padding: 12px 0; }
+details:last-of-type { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 700; list-style: none; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "＋"; color: var(--muted); }
+details[open] summary::after { content: "−"; }
+details > p { margin: 6px 0 0; color: #3a3a3c; font-size: 14px; }
+.footer { text-align: center; font-size: 12px; color: var(--muted); }
+/* 中継の流れで足した部品 */
+.phone .feat { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 6px; align-items: start; font-size: 9.5px; line-height: 1.45; }
+.phone .feat .ic { width: 20px; height: 20px; border-radius: 6px; background: #fbf0cf; border: 1px solid #e8cf86; color: #7a5a12; display: grid; place-items: center; font-size: 10px; font-weight: 700; }
+.phone .feat .sub { font-size: 8.5px; }
+.phone .qr { width: 96px; height: 96px; justify-self: center; background:
+  conic-gradient(from 90deg at 30% 30%, #111 25%, transparent 0) 0 0 / 16px 16px,
+  repeating-linear-gradient(45deg, #111 0 3px, #fff 3px 8px); border: 6px solid #fff; outline: 1px solid var(--scr-line); }
+.phone .opt { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 6px; align-items: center; font-size: 9.5px; }
+.phone .opt .sub { font-size: 8.5px; }
+.phone .radio.on { border: 4px solid var(--scr-black); }
+.lang { margin: 4px 0 0; font-size: 13px; }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <header>
+    <p class="app">サッカーフォーメーションボード</p>
+    <h1>チームの共有ガイド</h1>
+    <p class="lead">チームを、コーチ・選手・保護者と共有します。招かれた人は、名前を入れて依頼するだけです。</p>
+    <p class="lang"><a href="en.html" hreflang="en" lang="en">English</a></p>
+  </header>
+
+  <nav class="who" aria-label="手順を選ぶ">
+    <a href="#owner"><b>オーナー</b><span>チームを共有する監督など<br>チームプランが必要</span></a>
+    <a href="#member"><b>招かれた人</b><span>コーチ・選手・保護者<br>無料・Google のアカウントは不要</span></a>
+  </nav>
+
+  <!-- しくみ -->
+  <section class="panel" id="overview">
+    <h2>しくみ</h2>
+    <div class="diagram" role="img" aria-label="チームのデータはオーナーの Google ドライブに置き、運営の中継を通して、編集の人と閲覧の人に届く図">
+      <div class="node drive"><b>オーナーの Google ドライブ</b>チームのデータ</div>
+      <div class="arrow">⇄</div>
+      <div class="node"><b>運営の中継</b>通すだけで、中身は保存しません</div>
+      <div class="arrow">⇄</div>
+      <div class="members">
+        <div class="node"><b>編集の人</b>下書きから一緒に作る</div>
+        <div class="node"><b>閲覧の人</b>公開したものだけ見る</div>
+      </div>
+    </div>
+    <div class="facts">
+      <span>データはオーナーのドライブに</span>
+      <span>招かれた人は無料・Google 不要</span>
+      <span>選手名簿はいつも共有</span>
+    </div>
+  </section>
+
+  <!-- オーナー -->
+  <section class="panel" id="owner">
+    <h2>オーナー <span class="tag">チームプラン</span></h2>
+    <p class="point">チームを共有するには、オーナーの<b>チームプラン</b>（有料。プレミアムの機能もすべて含みます）が必要です。招かれた人は無料です。</p>
+    <div class="flow">
+
+      <div class="card-step" id="owner-start">
+        <div class="phone app" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="dim" style="height:22px"></div>
+          <div class="sheet" style="background:#fff">
+            <div class="grab"></div>
+            <b style="font-size:13px">チーム</b>
+            <div class="sec">自分だけのチーム</div>
+            <div class="trow"><span class="uni"></span><b>青葉FC</b><span class="chev">›</span></div>
+            <div class="sec">共有しているチーム</div>
+            <div class="trow"><span class="uni" style="background:#d1d1d6"></span><b>緑ヶ丘SC <span class="chip grey">閲覧</span></b><span class="chev">›</span></div>
+            <div class="sheetbtns">
+              <span class="btn out mark">チームを共有</span><span class="btn out">招待で参加</span>
+              <span class="btn fill wide">＋ 別のチームを追加</span>
+            </div>
+          </div>
+        </div>
+        <div class="cap"><span class="n">1</span><div><b>［チームを共有］を押す</b><small>ホームのチーム名を押すと、このシートが出ます</small></div></div>
+      </div>
+
+      <div class="card-step" id="owner-pick">
+        <div class="phone app" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="appbar"><span class="x">‹</span>共有するチームを選ぶ</div>
+          <div class="body">
+            <div class="row sel"><span class="radio"></span><div><b>青葉FC</b><div class="sub">ラインナップ 3件・選手 18人</div></div></div>
+            <b style="font-size:10.5px">どう共有しますか</b>
+            <div class="seg mark"><span class="on">そのまま共有</span><span>名簿だけで始める</span></div>
+            <div class="card"><b>メンバーに届くもの</b><div class="sub">いつも：名前・ユニフォーム・選手名簿</div><div class="sub">公開したときだけ：フォーメーションなど</div></div>
+            <div class="note">チームプランの機能です。月額 ¥980</div>
+            <div class="btn fill">青葉FCを共有する</div>
+          </div>
+        </div>
+        <div class="cap"><span class="n">2</span><div><b>共有のしかたを選ぶ</b><small>そのまま共有か、名簿だけで始めるか</small></div></div>
+      </div>
+
+      <div class="card-step" id="owner-google">
+        <div class="phone app" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="appbar"><span class="x">‹</span>チームを共有</div>
+          <div class="body">
+            <b style="font-size:14px">共有を始めます</b>
+            <div class="feat"><span class="ic">✓</span><div><b>Google で、最初の1回だけ許可</b><div class="sub">チームのデータを置くドライブを、あなたが許可する</div></div></div>
+            <div class="feat"><span class="ic">★</span><div><b>このアプリのファイルにだけ触れる</b><div class="sub">ドライブのほかのファイルは見ない</div></div></div>
+            <div class="feat"><span class="ic">♥</span><div><b>参加する人は、Google が要らない</b><div class="sub">名前を入れて依頼し、あなたが承認する</div></div></div>
+            <div class="btn fill mark" data-label="押すと Google が開く">次へ</div>
+          </div>
+        </div>
+        <div class="cap"><span class="n">3</span><div><b>最初の1回だけ、Google で許可</b><small>許可すると、自動でアプリに戻ります。2回目からは出ません</small></div></div>
+      </div>
+
+      <div class="card-step" id="owner-invite">
+        <div class="phone app" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="appbar"><span class="x">‹</span>チームを共有</div>
+          <div class="body">
+            <div class="card"><b>青葉FC <span class="chip gold">共有中</span></b><div class="sub">まだ誰も承認していません</div></div>
+            <b style="font-size:11px">✅ チームの共有を始めました</b>
+            <div class="qr" aria-hidden="true"></div>
+            <div class="sub" style="text-align:center">相手のアプリの「招待で参加」で読み取る</div>
+            <div class="btn out mark">リンクを送る</div>
+          </div>
+        </div>
+        <div class="cap"><span class="n">4</span><div><b>招待のリンクか二次元コードを送る</b><small>LINE やメールで。会っているなら、二次元コードを読んでもらいます</small></div></div>
+      </div>
+
+      <div class="card-step" id="owner-approve">
+        <div class="phone app" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="appbar"><span class="x">‹</span>参加の依頼</div>
+          <div class="body">
+            <b style="font-size:12px">田中</b>
+            <div class="sub">たった今</div>
+            <div class="field mark" data-label="名前を直せる"><div class="lbl">チームでの名前</div>田中</div>
+            <div class="btns" style="margin-top:4px"><span class="btn" style="color:var(--scr-sub)">断る</span><span class="btn out">編集で承認</span><span class="btn fill">閲覧で承認</span></div>
+            <div class="card">
+              <b style="font-size:9.5px">「田中」さんと同じ名前のメンバーがいます</b>
+              <div class="opt"><span class="radio on"></span><div><b>田中さんと入れ替える</b><div class="sub">機種変更のときに選びます</div></div></div>
+              <div class="opt"><span class="radio"></span><div><b>別の人として追加する</b></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="cap"><span class="n">5</span><div><b>名前を確かめて、編集か閲覧で承認</b><small>承認すると、相手は自動で参加します。通知でも知らせます</small></div></div>
+      </div>
+
+      <div class="card-step" id="owner-publish">
+        <div class="phone app" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="dim"></div>
+          <div class="sheet" style="background:#fff">
+            <div class="grab"></div>
+            <b style="font-size:12.5px">見えるもの</b>
+            <div class="card"><b>vs 緑ヶ丘SC</b><div class="sub">4-4-2 ・ 先発 11人・控え 5人</div></div>
+            <div class="sub">閲覧の人 3人に届きます</div>
+            <div class="btn fill mark">公開する</div>
+          </div>
+        </div>
+        <div class="cap"><span class="n">6</span><div><b>見せたいものを公開</b><small>閲覧の人には、公開したものだけが届きます</small></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 招かれた人 -->
+  <section class="panel" id="member">
+    <h2>招かれた人 <span class="tag">無料</span></h2>
+    <div class="flow">
+
+      <div class="card-step" id="member-open">
+        <div class="phone" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="appbar"><span class="sub" style="font-weight:400">www.so-kuma.com</span></div>
+          <div class="web">
+            <div class="sub">チームへの招待</div>
+            <div class="big">青葉FC</div>
+            <div class="btn fill mark">アプリで開く</div>
+            <div class="btns"><span class="btn tonal">App Store</span><span class="btn tonal">Google Play</span></div>
+            <div class="sub">参加は無料です。</div>
+          </div>
+        </div>
+        <div class="cap"><span class="n">1</span><div><b>届いたリンクを開く</b><small>二次元コードなら、アプリの［招待で参加］で読み取ります</small></div></div>
+      </div>
+
+      <div class="card-step" id="member-request">
+        <div class="phone app" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="appbar"><span class="x">‹</span>招待で参加</div>
+          <div class="body">
+            <div class="card"><b>青葉FC</b><div class="sub">に招待されています・参加は無料</div></div>
+            <div class="field mark" data-label="名前を入れる"><div class="lbl">チームでの名前（必須）</div>佐藤 蓮の父</div>
+            <div style="height:56px"></div>
+            <div class="btn fill">参加をお願いする</div>
+            <div class="sub" style="text-align:center">オーナーが確認すると参加できます。Google のアカウントは要りません</div>
+          </div>
+        </div>
+        <div class="cap"><span class="n">2</span><div><b>名前を入れて［参加をお願いする］</b><small>オーナーに見える名前です。誰か分かる名前にします</small></div></div>
+      </div>
+
+      <div class="card-step" id="member-wait">
+        <div class="phone app" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="body">
+            <div class="wait"><b>⏳ 青葉FC・オーナーの確認を待っています</b><div class="sub">確認されると自動で参加できます</div><span class="btn tonal">参加をやめる</span></div>
+            <div class="ghost" style="background:#fff"></div><div class="ghost" style="background:#fff"></div><div class="ghost" style="background:#fff"></div>
+          </div>
+        </div>
+        <div class="cap"><span class="n">3</span><div><b>オーナーの確認を待つ</b><small>アプリを閉じていても大丈夫。確認されたら通知が届きます</small></div></div>
+      </div>
+
+      <div class="card-step" id="member-joined">
+        <div class="phone app" aria-hidden="true">
+          <div class="bar"></div>
+          <div class="body">
+            <div class="wait"><b>🎉 「青葉FC」に参加しました</b><div class="sub">公開されたものを見られます</div></div>
+            <div class="card"><b>vs 緑ヶ丘SC</b><div class="sub">4-4-2 ・ 先発 11人</div><span class="chip green" style="justify-self:start">公開中</span></div>
+            <div class="card"><b>あなたはどの選手？</b><div class="btns"><span class="btn tonal">あとで</span></div></div>
+          </div>
+        </div>
+        <div class="cap"><span class="n">4</span><div><b>参加できました</b><small>自分（お子さん）の選手を選びます</small></div></div>
+      </div>
+
+    </div>
+    <p class="point">機種を変えたら、新しい端末で招待のリンクを開き、<b>参加をお願いし直してください</b>。</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="panel" id="faq">
+    <h2>よくある質問</h2>
+    <div class="faq">
+      <details id="faq-app-not-open">
+        <summary>リンクを開いても、アプリが開かない</summary>
+        <p>参加のページの［アプリで開く］を押してください。アプリが入っていないときは、App Store か Google Play で入れてから、もう一度リンクを開きます。</p>
+      </details>
+      <details id="faq-google-account">
+        <summary>（招かれた人）Google のアカウントは要る？</summary>
+        <p>要りません。名前を入れて［参加をお願いする］を押し、オーナーの確認を待つだけです。</p>
+      </details>
+      <details id="faq-not-approved">
+        <summary>（招かれた人）ずっと確認を待っている</summary>
+        <p>オーナーに、依頼が届いているかを聞いてください。依頼をやめるときは、ホームの帯の［参加をやめる］を押します。</p>
+      </details>
+      <details id="faq-new-phone">
+        <summary>（招かれた人）機種を変えた</summary>
+        <p>新しい端末で、もう一度招待のリンクを開き、参加をお願いし直してください。オーナーが確認するときに「入れ替える」を選ぶと、前の端末の分が外れます。</p>
+      </details>
+      <details id="faq-removed">
+        <summary>（招かれた人）「チームから外れました」と出た</summary>
+        <p>オーナーがあなたをチームから外したか、チームの共有をやめました。この端末のチームのデータは消えます。また参加するには、オーナーに招待してもらいます。</p>
+      </details>
+      <details id="faq-leave">
+        <summary>（招かれた人）チームから抜けたい</summary>
+        <p>チームのシートで、チームの行の › を押し、［チームから抜ける］を押します。この端末のチームのデータは消えます。自分だけのチームのデータは消えません。</p>
+      </details>
+      <details id="faq-drive-permission">
+        <summary>（オーナー）Google ドライブのほかのファイルも見られない？</summary>
+        <p>見られません。許可するのは、このアプリが作ったチームのファイルだけです。Google で許可するのは、最初の1回だけです。</p>
+      </details>
+      <details id="faq-replace">
+        <summary>（オーナー）「入れ替える」と「別の人として追加」の違いは？</summary>
+        <p>同じ名前のメンバーがいるときに出ます。同じ人が機種を変えたなら「入れ替える」で、前の端末の分が外れます。名前が同じ別の人なら「別の人として追加する」を選びます。</p>
+      </details>
+      <details id="faq-member-name">
+        <summary>（オーナー）メンバーの名前を直したい</summary>
+        <p>承認するときに「チームでの名前」で直せます。あとからでも、共有の画面のメンバーの行から直せます。</p>
+      </details>
+      <details id="faq-roles">
+        <summary>（オーナー）編集・閲覧を変えたい／メンバーを外したい</summary>
+        <p>チームのシートで、チームの行の › から共有の画面を開きます。メンバーの行の右のボタンから変えられます。外した人の端末からは、チームのデータが消えます。</p>
+      </details>
+      <details id="faq-reauth">
+        <summary>（オーナー）「Google の許可が切れました」と出た</summary>
+        <p>［もう一度許可する］を押し、Google で許可し直してください。それまで、チームの共有は止まります。Google アカウントの設定でこのアプリの許可を外したときなどに出ます。</p>
+      </details>
+      <details id="faq-roster-only">
+        <summary>（オーナー）「名簿だけで始める」とは？</summary>
+        <p>元のチームは自分だけのチームに残し、名前・ユニフォームと選手名簿だけを写した新しいチームを共有します。ラインナップや試合の記録は写しません。</p>
+      </details>
+      <details id="faq-stop">
+        <summary>共有をやめたらどうなる？</summary>
+        <p>メンバーには「チームから外れました」と届き、メンバーの端末からチームのデータが消えます。そのまま共有したチームは、オーナーの自分だけのチームに戻ります。名簿だけで始めた共有は、共有していたチームを残すか、残さないかを選べます。</p>
+      </details>
+      <details id="faq-paused">
+        <summary>チームプランが切れたら？</summary>
+        <p>共有は一時停止します。オーナーもメンバーも、最後の状態を見るだけになります。データは消えません。チームプランを再開すると、続きから使えます。</p>
+      </details>
+      <details id="faq-notify">
+        <summary>通知が届かない</summary>
+        <p>端末の設定で、このアプリの通知を許可してください。通知がなくても、アプリを開けば最新の状態になります。</p>
+      </details>
+      <details id="faq-data-location">
+        <summary>データはどこにある？</summary>
+        <p>オーナーの Google ドライブです。メンバーとのやり取りは運営の中継を通りますが、中継はチームのデータを保存しません。ドライブでファイルを直接直したり消したりすると、共有が動かなくなります。詳しくは<a href="../privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+      </details>
+      <details id="faq-price">
+        <summary>料金は？</summary>
+        <p>チームプランが要るのはオーナーだけで、招かれた人は無料です。料金は、共有するチームを選ぶ画面に出ます（プレミアムの人は、次の申し込みの画面に差額が出ます）。</p>
+      </details>
+      <details id="faq-limits">
+        <summary>何人まで招ける？</summary>
+        <p>1チームに、オーナーを含めて100人までです。</p>
+      </details>
+    </div>
+  </section>
+
+  <p class="footer">画面はイメージです。実際の表示は少し違うことがあります。<br>© SO-KUMA Labs</p>
+</div>
+<script>
+// アンカー付きで開いたとき、FAQ ならその項目を開く
+(function () {
+  function openHash() {
+    var id = location.hash.slice(1);
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  }
+  openHash();
+  window.addEventListener('hashchange', openHash);
+})();
+</script>
+</body>
+
+</html>
