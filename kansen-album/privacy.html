@@ -124,7 +124,7 @@
                 <li>Calendar events, only when you allow calendar access, to import your planned games or add a plan to your calendar.</li>
                 <li>Your current location, only when you choose to check in at a venue, and only while the App is in use.</li>
                 <li>App settings such as the theme, the types of records you want to keep, and notification choices.</li>
-                <li>Backups you choose to make: a file containing your entered records, favorites, plans, settings, and favorite images (copies of images you chose for favorites, not the photos in your photo library), and, for photos you added to a record, their identifiers on the device and the times they were taken, used to link the same photos again after restoring.</li>
+                <li>Backups you choose to make: a file containing your entered records, favorites, plans, settings, and favorite images (copies of images you chose for favorites, not the photos in your photo library), and, for photos you added to a record, their identifiers on the device and the times they were taken, used to link the same photos again after restoring. When you use automatic backup on Android, the email address of the Google account you choose, which is shown in the App and kept only on the device.</li>
                 <li>Purchase status needed to provide Premium through Apple App Store, Google Play, and RevenueCat.</li>
                 <li>Information you choose to enter and submit through the inquiry form.</li>
             </ul>
@@ -133,7 +133,7 @@
             <h2>2. Processing on the Device and the Developer's Server</h2>
             <p>Ticket Stub Diary is designed as a local-first app. Reading photo metadata, matching it to venues, reading text in images (such as a ticket screenshot or a setlist), and calculating statistics are all done on your device. Your photos, their locations, and your visit records are not sent to a server operated by the developer, and the developer does not receive them through the App. The App has no developer-operated account system, server, or cloud sync.</p>
             <p>Records are stored in the App's storage on the device. The operating system may include App data in a device backup or migration started by the user.</p>
-            <p>Backups are made only when you choose to. A backup file is saved wherever you choose, such as Files, a cloud storage app, or the Downloads folder. If you turn on automatic backup (Premium), the App saves the backup to your own iCloud Drive (in the App's iCloud container) when your records change. Automatic backup is available in the iOS version. The developer cannot access these backups.</p>
+            <p>Backups are made only when you choose to. A backup file is saved wherever you choose, such as Files, a cloud storage app, or the Downloads folder. If you turn on automatic backup (Premium), the App saves the backup to your own iCloud Drive (in the App's iCloud container) on iOS, or to the hidden app data folder of your own Google Drive on Android, when your records change. The developer cannot access these backups. On Android, the App asks Google only for permission to use its own app data folder, and cannot see your other files in Google Drive.</p>
             <p>The Android version reads text in images with Google ML Kit on the device. Google Play services may download the recognition model to the device when it is first needed.</p>
             <p>The App asks for the following permissions, only for the purposes below. You can change them in the device settings, and the App keeps working with limited features if you decline.</p>
             <ul>
@@ -148,7 +148,7 @@
             <p><strong>Apple App Store and Google Play:</strong> These stores process payments and purchase restoration. Store account, order, and receipt information is handled by Apple or Google under their terms and privacy policies. The App and the developer do not receive or store your card number or other payment credentials.</p>
             <p><strong>RevenueCat:</strong> The App uses RevenueCat to manage the Premium entitlement and restore purchases. RevenueCat may handle an SDK-generated app-specific identifier and information such as the store, product, purchase, and entitlement status. It is not used to receive your visit records or photos.</p>
             <p><strong>Firebase Analytics and Firebase Crashlytics:</strong> The App uses these services in release builds for aggregated usage measurement and crash diagnosis. They may receive an app-instance identifier and a Firebase installation identifier generated for the App, app, OS, and device information, screens viewed and features used (as counts and categories, not their content), in-app purchase events, an approximate region that Google derives from the IP address, and crash diagnostics (for example, stack traces). The App does not collect the advertising identifier (IDFA or the Android advertising ID) or the iOS identifier for vendors (IDFV), and does not use this data for advertising. The App does not send your photos, locations, visit records, notes, or inquiry text to these services.</p>
-            <p><strong>iCloud (iOS):</strong> Only when you turn on automatic backup or restore from it, the App saves or reads the backup through Apple iCloud. Apple stores the backup in your account under its own terms and privacy policy. The developer does not receive the backup or your account credentials.</p>
+            <p><strong>iCloud (iOS) and Google Drive (Android):</strong> Only when you turn on automatic backup or restore from it, the App saves or reads the backup through Apple iCloud or Google Drive, and on Android signs in with the Google account you choose (Google Sign-In). Apple or Google stores the backup in your account under its own terms and privacy policy. The developer does not receive the backup or your account credentials.</p>
             <p><strong>Maps:</strong> The iOS version shows maps with Apple Maps. The Android version uses Google Maps. To draw the map, the map provider receives requests for the map area shown, together with technical information such as the IP address and device information, under its own policy. The App does not send your visit records to the map provider.</p>
 
             <h2>4. Inquiry Form and Device or App Information</h2>
@@ -176,7 +176,9 @@
             <p>
                 Backups stay where they were saved until you delete them, even after you turn off automatic backup or
                 uninstall the App. Delete a backup file where you saved it. On iOS, delete the iCloud backup in
-                Settings &gt; [your name] &gt; iCloud &gt; Manage Account Storage.
+                Settings &gt; [your name] &gt; iCloud &gt; Manage Account Storage. On Android, delete it in Google Drive on the
+                web under Settings &gt; Manage apps, by choosing "Delete hidden app data" for the App. You can also
+                remove the App's access to your Google account in your Google Account settings.
             </p>
             <p>
                 Apple, Google, and RevenueCat retain purchase information for the periods and purposes
@@ -199,7 +201,7 @@
                 We do not sell the App's records and do not provide them to third parties for their own advertising.
                 Information is disclosed only when the user submits it to an external service, when necessary to
                 provide store-based purchases, or when disclosure is required by law or necessary to protect
-                rights, safety, or prevent fraud. Apple (including iCloud), Google, RevenueCat, Google Forms, Firebase Analytics, and
+                rights, safety, or prevent fraud. Apple (including iCloud), Google (including Google Drive), RevenueCat, Google Forms, Firebase Analytics, and
                 Firebase Crashlytics may process information
                 outside Japan, including in the United States, in accordance with their own operations and policies. We do not operate a separate server
                 for Ticket Stub Diary records.
@@ -282,7 +284,7 @@
                 <li>カレンダーへのアクセスを許可した場合のみ、観戦予定の取り込みや予定の追加のために扱うカレンダーの予定</li>
                 <li>会場でチェックインを選んだときのみ、アプリを使っているあいだに扱う現在地</li>
                 <li>テーマ、記録したい種類、通知の選択などのアプリ設定</li>
-                <li>ユーザーが作るバックアップ（入力した記録・推し・予定・設定・推しに選んだ画像の複製を入れたファイル。写真ライブラリの写真そのものは含みません）。記録に足した写真については、戻したあとに同じ写真をつなぎ直すため、端末内での写真の識別子と撮影日時を含みます</li>
+                <li>ユーザーが作るバックアップ（入力した記録・推し・予定・設定・推しに選んだ画像の複製を入れたファイル。写真ライブラリの写真そのものは含みません）。記録に足した写真については、戻したあとに同じ写真をつなぎ直すため、端末内での写真の識別子と撮影日時を含みます。Android版で自動バックアップを使う場合は、ユーザーが選んだGoogleアカウントのメールアドレス（アプリ内の表示のためだけに、端末内に保存します）</li>
                 <li>Premium機能を提供するためにApple App Store、Google PlayおよびRevenueCatを通じて取り扱う購入状態の情報</li>
                 <li>ユーザーが問い合わせフォームに任意に入力し、送信する情報</li>
             </ul>
@@ -291,7 +293,7 @@
             <h2>2. 端末内での処理と開発者のサーバー</h2>
             <p>観戦アルバムは端末内での処理を基本とするアプリです。写真のメタデータの読み取り、会場との照合、画像内の文字の読み取り（チケットのスクリーンショットやセトリなど）、統計の算出は、すべて端末の中で行います。写真、その撮影場所、観戦の記録は、開発者が運営するサーバーへ送信されず、開発者は本アプリを通じてこれらを受け取りません。本アプリには、開発者が運営するアカウント、サーバー、クラウド同期の機能はありません。</p>
             <p>記録は端末内のアプリ領域に保存されます。ユーザーが開始した端末のバックアップや機種変更で、アプリのデータが各OSの仕組みに含まれることがあります。</p>
-            <p>バックアップは、ユーザーが選んだときだけ作ります。バックアップのファイルは、「ファイル」、クラウドストレージのアプリ、ダウンロードのフォルダなど、ユーザーが選んだ場所に保存されます。自動バックアップ（Premium）をオンにすると、記録が変わったときに、ユーザー自身のiCloud Drive（本アプリのiCloudコンテナ）へバックアップを保存します。自動バックアップはiOS版で使えます。開発者は、これらのバックアップを見ることができません。</p>
+            <p>バックアップは、ユーザーが選んだときだけ作ります。バックアップのファイルは、「ファイル」、クラウドストレージのアプリ、ダウンロードのフォルダなど、ユーザーが選んだ場所に保存されます。自動バックアップ（Premium）をオンにすると、記録が変わったときに、iOS版はユーザー自身のiCloud Drive（本アプリのiCloudコンテナ）へ、Android版はユーザー自身のGoogleドライブの非表示のアプリ用フォルダへ、バックアップを保存します。開発者は、これらのバックアップを見ることができません。Android版がGoogleに求める権限は、本アプリ用のフォルダを使う権限だけで、Googleドライブのほかのファイルは見られません。</p>
             <p>Android版では、画像内の文字をGoogle ML Kitを使って端末内で読み取ります。初めて使うとき、Google Play開発者サービスが認識用のモデルを端末にダウンロードすることがあります。</p>
             <p>本アプリは、次の目的のためにだけ、次の権限を求めます。端末の設定でいつでも変更でき、許可しなくても、使える機能を絞って動きます。</p>
             <ul>
@@ -306,7 +308,7 @@
             <p><strong>Apple App StoreおよびGoogle Play：</strong>購入の決済と復元を処理します。ストアのアカウント、注文、レシートの情報は、AppleまたはGoogleが各社の規約とプライバシーポリシーに基づいて取り扱います。本アプリと開発者は、カード番号などの決済情報を受け取らず、保存しません。</p>
             <p><strong>RevenueCat：</strong>Premiumの権利の管理と購入の復元に使います。RevenueCatは、SDKが生成するアプリ固有の識別子や、ストア、商品、購入、権利の状態などの情報を取り扱うことがあります。観戦の記録や写真を受け取るためには使いません。</p>
             <p><strong>Firebase AnalyticsおよびFirebase Crashlytics：</strong>リリース版で、利用状況の集計とクラッシュの診断のために使います。本アプリ用に生成されるアプリインスタンスIDとFirebaseのインストールID、アプリ・OS・端末の情報、表示した画面や使った機能（件数や種類のみで、内容は含みません）、アプリ内購入のイベント、GoogleがIPアドレスから推定するおおよその地域、クラッシュの診断情報（スタックトレースなど）を受け取ることがあります。本アプリは、広告ID（IDFAおよびAndroidの広告ID）とiOSのベンダーID（IDFV）を収集せず、これらの情報を広告に使いません。写真、位置情報、観戦の記録、メモ、問い合わせの内容はこれらのサービスに送信しません。</p>
-            <p><strong>iCloud（iOS）：</strong>自動バックアップをオンにしたとき、またはそこから戻すときだけ、Apple iCloudを通じてバックアップを保存・読み込みします。バックアップは、Appleが、同社の規約とプライバシーポリシーに基づいてユーザーのアカウントに保存します。開発者は、バックアップもアカウントの認証情報も受け取りません。</p>
+            <p><strong>iCloud（iOS）およびGoogleドライブ（Android）：</strong>自動バックアップをオンにしたとき、またはそこから戻すときだけ、Apple iCloudまたはGoogleドライブを通じてバックアップを保存・読み込みします。Android版では、ユーザーが選んだGoogleアカウントでサインインします（Googleログイン）。バックアップは、AppleまたはGoogleが、各社の規約とプライバシーポリシーに基づいてユーザーのアカウントに保存します。開発者は、バックアップもアカウントの認証情報も受け取りません。</p>
             <p><strong>地図：</strong>iOS版はApple Mapsで、Android版はGoogle Mapsで地図を表示します。地図を描くために、地図の提供元は、表示している範囲の地図のリクエストを、IPアドレスや端末の情報などの技術情報とともに、各社のポリシーに基づいて受け取ります。観戦の記録は地図の提供元へ送信しません。</p>
 
             <h2>4. 問い合わせフォームと端末・アプリ情報</h2>
@@ -315,12 +317,12 @@
 
             <h2>5. 保存期間と削除方法</h2>
             <p>端末内の記録および設定は、ユーザーが削除するまで端末内に保存されます。写真から見つけた記録は、記録のメニューの「観戦・ライブではなかった（外す）」で外せ（元に戻せます）、手で追加した記録は「この記録を削除」で消せます。すべての記録と設定をまとめて削除する場合は、本アプリをアンインストールするか、OSの設定から本アプリのデータを削除してください。本アプリには、開発者側のアカウントや削除対象となるサーバー上の記録はありません。OSのバックアップに含まれるデータは、OS側の設定および保存期間に従います。</p>
-            <p>バックアップは、自動バックアップをオフにしたり、本アプリを削除したりしても、ユーザーが削除するまで保存先に残ります。バックアップのファイルは、保存した場所で削除してください。iOSでは「設定」＞［ユーザ名］＞「iCloud」＞「アカウントのストレージを管理」から、iCloudのバックアップを削除できます。</p>
+            <p>バックアップは、自動バックアップをオフにしたり、本アプリを削除したりしても、ユーザーが削除するまで保存先に残ります。バックアップのファイルは、保存した場所で削除してください。iOSでは「設定」＞［ユーザ名］＞「iCloud」＞「アカウントのストレージを管理」から、iCloudのバックアップを削除できます。Androidでは、ウェブ版のGoogleドライブの「設定」＞「アプリの管理」で、本アプリの「非表示のアプリデータを削除」を選ぶと削除できます。本アプリからGoogleアカウントへのアクセスは、Googleアカウントの設定で取り消せます。</p>
             <p>Apple、GoogleおよびRevenueCatが取り扱う購入情報は、各社のポリシーおよび取引、権限管理、安全管理、不正利用防止、法令遵守に必要な期間保存されます。Firebase Analyticsのイベントデータは、当方のGoogle Analyticsの設定に従い最長14か月、Crashlyticsのクラッシュデータは最長90日保存されます。問い合わせフォームの回答は、フォーム運営者が保存します。当方が受領した回答は、問い合わせ対応、サポート記録、関連する品質確認・法務対応に合理的に必要な期間だけ保存し、不要になった情報は合理的な範囲で削除または匿名化します。</p>
             <p>問い合わせ回答や法令上の取り扱いについて確認・請求を行う場合は、下記フォームからご連絡ください。当方は端末内の記録を受け取っていないため、ご依頼により端末内の記録を削除することはできません。上記のとおり、本アプリまたはOSの設定から削除してください。</p>
 
             <h2>6. 第三者提供と国外での処理</h2>
-            <p>当方は本アプリの記録を販売せず、第三者の広告目的で提供しません。第三者提供は、ユーザーが外部サービスへ送信した場合、ストア経由の購入の提供に必要な場合、または法令上必要な場合、権利・安全の保護や不正利用防止に必要な場合に限ります。Apple（iCloudを含む）、Google、RevenueCat、Google Forms、Firebase AnalyticsおよびFirebase Crashlyticsは、それぞれの運用およびポリシーに従い、米国を含む日本国外で情報を処理することがあります。観戦アルバムの記録のための独自サーバーは運営していません。</p>
+            <p>当方は本アプリの記録を販売せず、第三者の広告目的で提供しません。第三者提供は、ユーザーが外部サービスへ送信した場合、ストア経由の購入の提供に必要な場合、または法令上必要な場合、権利・安全の保護や不正利用防止に必要な場合に限ります。Apple（iCloudを含む）、Google（Googleドライブを含む）、RevenueCat、Google Forms、Firebase AnalyticsおよびFirebase Crashlyticsは、それぞれの運用およびポリシーに従い、米国を含む日本国外で情報を処理することがあります。観戦アルバムの記録のための独自サーバーは運営していません。</p>
             <p>各サービスの取り扱いは、以下もご確認ください。<br><a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Appleプライバシーポリシー</a><br><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Googleプライバシーポリシー</a><br><a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer">RevenueCatプライバシーポリシー</a><br><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebaseプライバシーポリシー</a></p>
 
             <h2>7. 欧州経済領域（EEA）および英国のユーザーの方へ</h2>
