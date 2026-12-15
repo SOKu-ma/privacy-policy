@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete your team sharing account - Soccer Lineup Board / サッカーフォーメーションボード</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+
+        main {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        h3 {
+            margin-top: 24px;
+            font-size: 16px;
+            color: #444;
+        }
+
+        h2 {
+            margin-top: 30px;
+            font-size: 18px;
+            color: #444;
+            border-left: 4px solid #333;
+            padding-left: 10px;
+        }
+
+        p,
+        li {
+            font-size: 15px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        code {
+            overflow-wrap: anywhere;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .lang-switch {
+            text-align: right;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .divider {
+            margin: 60px 0;
+            border-top: 1px dashed #ccc;
+        }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="lang-switch">
+        <a href="#en">English</a> | <a href="#ja">日本語</a>
+    </div>
+
+    <main>
+        <section id="en">
+            <h1>Soccer Lineup Board: Delete your team sharing account and data</h1>
+            <p>
+                This page explains how to delete the team sharing account created by the Team Sharing feature of
+                Soccer Lineup Board, and its data. A team sharing account is created only when you share a team as its
+                owner. If you have never shared a team, there is no account to delete.
+            </p>
+
+            <h2>1. Delete your account</h2>
+            <h3>Delete it in the app (takes effect immediately)</h3>
+            <ol>
+                <li>Open the app and go to the Settings tab.</li>
+                <li>Under "Data", tap "Delete team sharing account".</li>
+                <li>Check the details and tap "Delete account".</li>
+            </ol>
+            <p>This row appears only for people who have shared a team (owners).</p>
+
+            <h3>If you have deleted the app or changed devices</h3>
+            <ol>
+                <li>Install the app again.</li>
+                <li>Open "Share team" and choose "Find a team I shared before". This option is shown while your Team
+                    plan is active.</li>
+                <li>Confirm with the Google account you used for sharing.</li>
+                <li>Go to the Settings tab, and under "Data", tap "Delete team sharing account".</li>
+            </ol>
+
+            <h3>If you cannot do the steps above</h3>
+            <p>
+                Please send a request from the <a href="https://docs.google.com/forms/d/e/1FAIpQLSfXp5cAOJq2tXp3apMVFXlDvcrSBMcM8Q_7Ysnpou1ofqeg5Q/viewform?usp=header" target="_blank" rel="noopener noreferrer">contact
+                    form</a> with the words "Delete team sharing account". We will reply with the steps needed to
+                confirm that the request is from the owner of the account, and delete the account within 30 days of
+                confirming it. You can also stop the app's access to your Google Drive at any time from "Third-party
+                apps &amp; services" in your Google Account settings
+                (<a href="https://myaccount.google.com/connections" target="_blank"
+                    rel="noopener noreferrer">myaccount.google.com/connections</a>). After that, our server can no
+                longer reach your Google Drive and sharing stops.
+            </p>
+
+            <h2>2. What is deleted</h2>
+            <ul>
+                <li>Your Google account user ID (a numeric ID; we do not have your email address)</li>
+                <li>The permission to access Google Drive (we ask Google to revoke it)</li>
+                <li>The ID used to verify your purchase status and the record of your plan status</li>
+                <li>Notification tokens</li>
+                <li>Records of the teams you were sharing (team name, member list, invitations, operation log).
+                    Sharing ends and members can no longer see the teams.</li>
+            </ul>
+
+            <h2>3. What is not deleted, and how long it is kept</h2>
+            <ul>
+                <li><strong>Data on your device:</strong> not deleted. Teams you were sharing remain as your own
+                    teams.</li>
+                <li><strong>Files in your Google Drive:</strong> not deleted. You can delete them yourself in Google
+                    Drive.</li>
+                <li><strong>A marker that tells members sharing has ended</strong> (anonymous IDs and roles only):
+                    deleted after 30 days.</li>
+                <li><strong>The anonymous ID assigned by the app:</strong> remains, no longer linked to any other
+                    information.</li>
+                <li><strong>Server logs:</strong> deleted automatically after 30 days. They do not contain names or
+                    content.</li>
+                <li><strong>Subscriptions:</strong> not changed by this. You can manage them in your App Store or
+                    Google Play settings.</li>
+            </ul>
+
+            <h2>4. Delete some data without deleting your account</h2>
+            <ul>
+                <li><strong>End sharing of one team:</strong> tap "End sharing" on the shared team's screen. That
+                    team's records are deleted from the server.</li>
+                <li><strong>Leave a team you joined as a member:</strong> tap "Leave team" on the team's screen. Your
+                    information is removed from that team's member list.</li>
+                <li><strong>Withdraw a join request:</strong> if you leave before approval, the request and the name
+                    you entered are deleted. Requests left undecided are deleted automatically after 14 days.</li>
+            </ul>
+            <p>
+                For details, see "Deleting data (Team Sharing)" in the
+                <a href="privacy.html#delete-team-account-en">Privacy Policy</a>.
+            </p>
+        </section>
+
+        <div class="divider"></div>
+
+        <section id="ja">
+            <h1>サッカーフォーメーションボード：チーム共有のアカウントとデータの削除</h1>
+            <p>
+                サッカーフォーメーションボード（Soccer Lineup Board）の「チームでの共有」で作られる、チーム共有のアカウントと、そのデータの削除の方法です。チーム共有のアカウントは、オーナーとしてチームを共有したときにだけ作られます。チームを共有したことがなければ、削除するアカウントはありません。
+            </p>
+
+            <h2>1. アカウントを削除する</h2>
+            <h3>アプリで削除する（すぐに消えます）</h3>
+            <ol>
+                <li>アプリを開き、「設定」タブを開きます。</li>
+                <li>「データ」の中の「チーム共有のアカウントを削除」を押します。</li>
+                <li>内容を確かめて、「アカウントを削除」を押します。</li>
+            </ol>
+            <p>この行は、チームを共有したことがある人（オーナー）にだけ出ます。</p>
+
+            <h3>アプリを消した・機種を変えた場合</h3>
+            <ol>
+                <li>アプリを入れ直します。</li>
+                <li>「チームを共有」を開き、「前に共有したチームを探す」を選びます。この項目は、チームプランが有効な間に出ます。</li>
+                <li>共有に使った Google アカウントで確かめます。</li>
+                <li>「設定」タブを開き、「データ」の中の「チーム共有のアカウントを削除」を押します。</li>
+            </ol>
+
+            <h3>上の手順ができない場合</h3>
+            <p>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfXp5cAOJq2tXp3apMVFXlDvcrSBMcM8Q_7Ysnpou1ofqeg5Q/viewform?usp=header" target="_blank" rel="noopener noreferrer">お問い合わせフォーム</a>から、「チーム共有のアカウントの削除」とお書きのうえ、ご依頼ください。アカウントのオーナーご本人であることを確かめる手順をご案内し、確かめてから30日以内に削除します。また、Google アカウントの設定の「サードパーティ製のアプリとサービス」（<a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">myaccount.google.com/connections</a>）から、いつでも本アプリのアクセスを取り消せます。取り消すと、サーバーは Google ドライブに触れられなくなり、共有は止まります。
+            </p>
+
+            <h2>2. 削除されるもの</h2>
+            <ul>
+                <li>Google アカウントの利用者 ID（数字の ID。メールアドレスは持っていません）</li>
+                <li>Google ドライブへのアクセスの許可（Google に取り消しを依頼します）</li>
+                <li>購入状態の確認に使う ID と、プランの状態の記録</li>
+                <li>通知の宛先</li>
+                <li>共有していたチームの記録（チーム名、メンバーの名簿、招待、操作の記録）。チームの共有は終わり、メンバーは見られなくなります。</li>
+            </ul>
+
+            <h2>3. 削除されないもの・残る期間</h2>
+            <ul>
+                <li><strong>端末の中のデータ：</strong>消えません。共有していたチームは、自分だけのチームとして残ります。</li>
+                <li><strong>Google ドライブのファイル：</strong>消えません。ご自身の Google ドライブで削除できます。</li>
+                <li><strong>「共有が終わった」ことをメンバーに伝える印</strong>（匿名の ID と権限だけ）：30日後に消えます。</li>
+                <li><strong>アプリが割り当てた匿名の ID：</strong>ほかの情報と結び付かない状態で残ります。</li>
+                <li><strong>サーバーの動作の記録（ログ）：</strong>30日で自動で消えます。名前や内容は含みません。</li>
+                <li><strong>サブスクリプション：</strong>この操作では変わりません。App Store または Google Play の設定で管理できます。</li>
+            </ul>
+
+            <h2>4. アカウントを削除せずに、一部のデータを削除する</h2>
+            <ul>
+                <li><strong>1つのチームの共有を終える：</strong>共有しているチームの画面で「共有を終える」を押します。そのチームの記録がサーバーから消えます。</li>
+                <li><strong>メンバーとして入っているチームから抜ける：</strong>チームの画面で「チームから抜ける」を押します。そのチームの名簿から、あなたの情報が消えます。</li>
+                <li><strong>参加の依頼を取り消す：</strong>承認の前に抜けると、依頼と、入力した名前が消えます。決まらないままの依頼は、14日で自動で消えます。</li>
+            </ul>
+            <p>
+                くわしくは、<a href="privacy.html#delete-team-account">プライバシーポリシー</a>の「データの削除（チームでの共有）」をご覧ください。
+            </p>
+        </section>
+
+        <div class="footer">
+            &copy; 2026 Soccer Lineup Board / サッカーフォーメーションボード
+        </div>
+    </main>
+
+</body>
+
+</html>
