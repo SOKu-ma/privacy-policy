@@ -245,7 +245,7 @@
                     account" deletes the owner information on the developer's server (the Google account user ID, the
                     permission to access Google Drive, the ID used to verify purchase status, and notification tokens).
                     If you are sharing any teams, their sharing also ends. The App asks Google to revoke its access
-                    permission. Data on your device and files in your Google Drive are not deleted; you can delete the
+                    permission. If you are also a member of someone else's team, your entry in that team's member list and your notification token remain until you leave that team. Data on your device and files in your Google Drive are not deleted; you can delete the
                     files yourself in Google Drive. This does not change your subscription, which you can manage in
                     your store settings. The anonymous ID assigned by the App itself remains on the server, no longer
                     linked to any other information.</li>
@@ -452,7 +452,7 @@
             <h3 id="delete-team-account">データの削除（チームでの共有）</h3>
             <ul>
                 <li><strong>共有を終える：</strong>共有しているチームの画面から「共有を終える」を選ぶと、そのチームの共有が終わり、チームは自分だけのチームに戻ります。メンバーは見られなくなります。</li>
-                <li><strong>チーム共有のアカウントを削除する（オーナー）：</strong>設定 → データ →「チーム共有のアカウントを削除」で、開発者のサーバーにあるオーナーの情報（Google アカウントの利用者 ID、Google ドライブへのアクセスの許可、購入状態の確認に使う ID、通知の宛先）を消します。共有しているチームがあれば、その共有も終わります。Google へのアクセスの許可は、Google に取り消しを依頼します。端末の中のデータと、Google ドライブのファイルは消えません（ドライブのファイルは、Google ドライブでご自身で削除できます）。サブスクリプションは、この操作では変わりません（ストアの設定から管理できます）。本アプリが割り当てた匿名の ID そのものは、ほかの情報と結び付かない状態でサーバーに残ります。</li>
+                <li><strong>チーム共有のアカウントを削除する（オーナー）：</strong>設定 → データ →「チーム共有のアカウントを削除」で、開発者のサーバーにあるオーナーの情報（Google アカウントの利用者 ID、Google ドライブへのアクセスの許可、購入状態の確認に使う ID、通知の宛先）を消します。共有しているチームがあれば、その共有も終わります。Google へのアクセスの許可は、Google に取り消しを依頼します。ほかの人のチームにメンバーとして入っている場合、そのチームの名簿の情報と通知の宛先は、そのチームから抜けるまで残ります。端末の中のデータと、Google ドライブのファイルは消えません（ドライブのファイルは、Google ドライブでご自身で削除できます）。サブスクリプションは、この操作では変わりません（ストアの設定から管理できます）。本アプリが割り当てた匿名の ID そのものは、ほかの情報と結び付かない状態でサーバーに残ります。</li>
                 <li><strong>メンバーの情報を消す：</strong>チームの画面から「チームから抜ける」を選ぶと、そのチームの名簿からメンバーの情報が消えます。どのチームにも入っていない状態になると、通知の宛先も消します。</li>
                 <li><strong>アプリを入れ直した・機種を変えたあと（オーナー）：</strong>設定 → アプリ情報 →「チーム共有のアカウントを削除」から、共有に使った Google アカウントで確かめて、アカウントを削除できます。チームプランが終わっていても使えます。</li>
                 <li><strong>アプリを開けない場合：</strong><a href="delete-account.html#ja">チーム共有のアカウントとデータの削除</a>をご覧ください。</li>
