@@ -30,6 +30,12 @@
             font-size: 24px;
         }
 
+        h3 {
+            margin-top: 24px;
+            font-size: 16px;
+            color: #444;
+        }
+
         h2 {
             margin-top: 30px;
             font-size: 18px;
@@ -93,7 +99,7 @@
                 This Privacy Policy describes how Soccer Lineup Board (hereinafter referred to as "the App")
                 handles user information to ensure safe and secure usage.
             </p>
-            <p>Last updated: November 12, 2026</p>
+            <p>Last updated: December 21, 2026</p>
 
             <h2>1. Information We Collect</h2>
             <p>The App may collect the following information:</p>
@@ -102,6 +108,7 @@
                 <li>Crash reports and device diagnostics collected through Firebase Crashlytics</li>
                 <li>An anonymized user ID and purchase or subscription information required to manage purchase status
                     through RevenueCat</li>
+                <li>If you use Team Sharing, the information needed to run sharing (Section 3)</li>
             </ul>
             <p>
                 Team names, player names, opponent names, notes, and the content of formation images created by users
@@ -112,6 +119,11 @@
                 use Switch Devices, your data is saved to your own iCloud or Google Drive account as described in
                 Section 2. The developer does not receive this data. Data may also leave your device when you choose to
                 use operating system sharing features, device backups, or similar functions.
+            </p>
+            <p>
+                If you use Team Sharing, the data of the team you share passes through a server operated by the
+                developer, is saved in the Google Drive of the person who shares the team (the owner), and is delivered
+                to the members the owner has approved, as described in Section 3.
             </p>
 
             <h2>2. Sync Across Devices and Switch Devices</h2>
@@ -161,25 +173,118 @@
                     failure, the type of error, and a rough size category is sent to Firebase Analytics and Firebase
                     Crashlytics. Player names, other content you entered, and access tokens are not sent.</li>
             </ul>
-            <p>
-                Sharing data with other people (such as team members) is not included at this time. If we add such
-                features in the future, we will update this Privacy Policy before they become available.
-            </p>
 
-            <h2>3. Google User Data</h2>
+            <h2>3. Team Sharing</h2>
             <p>
-                When you choose Google Drive, the App requests only the following permission:
-                <code>https://www.googleapis.com/auth/drive.appdata</code> (see, create, and delete its own
-                configuration data in your Google Drive). The App cannot see your other files in Google Drive.
+                The App offers a feature for sharing a team's data with people you invite (a Team plan feature). The
+                person who shares a team is the "owner", and the people invited are "members".
             </p>
             <ul>
-                <li>The App uses this permission only to back up your App data to the hidden folder and to sync it
-                    across your own devices.</li>
-                <li>Data obtained through Google APIs is processed only on your device. It is not sent to the developer
-                    or to any third party other than Google.</li>
+                <li><strong>What is shared:</strong> The data of the team the owner chose to share (lineups, tactics
+                    boards, match records, the player roster including player names and photos, and the names and roles
+                    of members). Teams that are not shared and your personal data are not shared. View-only members
+                    receive only what the owner or an editor has published.</li>
+                <li><strong>Where it is saved:</strong> The shared team's data is saved in the owner's Google Drive as
+                    files created by the App. It uses the storage of the owner's Google account.</li>
+                <li><strong>Role of the developer's server:</strong> Members can use the feature without signing in to
+                    Google. To make this possible, a server operated by the developer (Firebase on Google Cloud, located
+                    in Japan) keeps the owner's permission and relays data between the owner's Google Drive and
+                    members' devices. Data is sent over encrypted connections (HTTPS) and passes through the server, but
+                    is not stored on the server. The developer does not view its content.</li>
+                <li><strong>What is stored on the developer's server:</strong>
+                    <ul>
+                        <li>For owners: the Google account user ID (a numeric ID, not an email address or name), the
+                            permission to access Google Drive (stored encrypted), an anonymous ID used to verify
+                            purchase status, and the plan status</li>
+                        <li>For members: an anonymous ID assigned automatically by the App, the role (editor or
+                            viewer), the date of joining, and the last day the team was opened</li>
+                        <li>The name entered when requesting to join (stored temporarily until the owner approves or
+                            declines)</li>
+                        <li>For teams: the team name, sharing status, number of members, file version numbers, and a
+                            file summary (date saved, a random device ID, the device model name, and item counts)</li>
+                        <li>A notification token used to deliver notifications, and the App language used for
+                            notification text</li>
+                        <li>An operation log (who did which type of operation and when; it does not include
+                            content)</li>
+                    </ul>
+                </li>
+                <li><strong>What is not stored:</strong> Player names, member names (other than the join request
+                    above), lineups, tactics boards, match records, and photos are not stored on the developer's
+                    server. The developer does not receive your email address.</li>
+                <li><strong>What other people can see:</strong> The shared team's data is visible to members approved
+                    by the owner. The name entered in a join request is visible to the owner and the members of that
+                    team. The team name is visible to anyone who opens the invitation link.</li>
+                <li><strong>Notifications:</strong> Join requests, approvals, and team changes are delivered through
+                    Firebase Cloud Messaging. Notification text contains only the team name and the name of the person
+                    who requested to join.</li>
+                <li><strong>Only when you choose:</strong> The feature works only when an owner starts sharing and
+                    grants permission on Google's screen, and when a member requests to join from an invitation
+                    link.</li>
+                <li><strong>How long data is kept:</strong>
+                    <ul>
+                        <li>Join requests: deleted when approved or declined. Requests left undecided are deleted
+                            automatically after 14 days.</li>
+                        <li>Member information: deleted when the member leaves or is removed, or when sharing
+                            ends.</li>
+                        <li>Teams whose sharing has ended: the team name, invitations, and operation log are deleted
+                            immediately. A marker (anonymous IDs and roles only) is kept for 30 days so that members'
+                            devices can be told that sharing has ended, and is then deleted.</li>
+                        <li>Teams whose plan has expired: sharing is paused. If this continues for 60 days, sharing
+                            ends automatically.</li>
+                        <li>Owner information: kept until you use "Delete team sharing account".</li>
+                        <li>Server logs: deleted automatically after 30 days. Names, notification text, and access
+                            permissions are not logged.</li>
+                    </ul>
+                </li>
+            </ul>
+            <h3 id="delete-team-account-en">Deleting data (Team Sharing)</h3>
+            <ul>
+                <li><strong>End sharing:</strong> Choose "End sharing" on the shared team's screen. Sharing of that
+                    team ends and the team becomes your own team again. Members can no longer see it.</li>
+                <li><strong>Delete your team sharing account (owners):</strong> Settings → Data → "Delete team sharing
+                    account" deletes the owner information on the developer's server (the Google account user ID, the
+                    permission to access Google Drive, the ID used to verify purchase status, and notification tokens).
+                    If you are sharing any teams, their sharing also ends. The App asks Google to revoke its access
+                    permission. If you are also a member of someone else's team, your entry in that team's member list and your notification token remain until you leave that team. Data on your device and files in your Google Drive are not deleted; you can delete the
+                    files yourself in Google Drive. This does not change your subscription, which you can manage in
+                    your store settings. The anonymous ID assigned by the App itself remains on the server, no longer
+                    linked to any other information.</li>
+                <li><strong>Delete member information:</strong> Choose "Leave team" on the team's screen. Your
+                    information is removed from that team's member list. When you no longer belong to any team, your
+                    notification token is also deleted.</li>
+                <li><strong>After reinstalling the App or changing devices (owners):</strong> Settings → App info →
+                    "Delete team sharing account" lets you verify with the Google account you used for sharing and
+                    then delete the account. This works even if your Team plan has ended.</li>
+                <li><strong>If you cannot open the App:</strong> see <a href="delete-account.html#en">Delete your team sharing account
+                        and data</a>.</li>
+            </ul>
+
+            <h2>4. Google User Data</h2>
+            <p>The permissions the App requests from Google depend on the feature you use:</p>
+            <ul>
+                <li>When you choose Google Drive for Sync Across Devices or Switch Devices:
+                    <code>https://www.googleapis.com/auth/drive.appdata</code> (see, create, and delete its own
+                    configuration data in your Google Drive)</li>
+                <li>When you start Team Sharing (owners only):
+                    <code>https://www.googleapis.com/auth/drive.file</code> (see, edit, create, and delete only the
+                    Google Drive files the App creates) and <code>openid</code> (to confirm your Google account)</li>
+            </ul>
+            <p>In both cases, the App cannot see your other files in Google Drive.</p>
+            <ul>
+                <li>The App uses the <code>drive.appdata</code> permission only to back up your App data to the hidden
+                    folder and to sync it across your own devices. Data obtained with this permission is processed only
+                    on your device. It is not sent to the developer or to any third party other than Google.</li>
+                <li>The App uses the <code>drive.file</code> permission only to save the shared team's data in the
+                    owner's Google Drive and to deliver it to the members the owner has approved. The developer's
+                    server keeps this permission encrypted, only relays the data, and does not store it. The data is
+                    delivered only to members approved by the owner.</li>
+                <li>With <code>openid</code>, the developer receives only your Google account user ID (a numeric ID),
+                    which is used to confirm that you are the same owner. The developer does not receive your email
+                    address, name, or profile.</li>
                 <li>Data obtained through Google APIs is not used for advertising, is not sold, and is not used to
                     develop, improve, or train generalized artificial intelligence or machine learning models. The
-                    developer does not read this data.</li>
+                    developer does not read this data, except where required by law or necessary for security
+                    purposes.</li>
             </ul>
             <p>
                 Soccer Lineup Board's use and transfer to any other app of information received from Google APIs will
@@ -188,7 +293,7 @@
                 requirements.
             </p>
 
-            <h2>4. Use of Third-Party Services</h2>
+            <h2>5. Use of Third-Party Services</h2>
             <p>
                 <strong>Apple App Store and Google Play:</strong> In-app purchase and subscription payment processing
                 is handled by Apple or Google. Credit card information and other billing information are processed by
@@ -205,31 +310,42 @@
                 data is saved to your own iCloud account.<br>
                 <strong>Google Drive and Google Sign-In (Google):</strong> When you choose Google Drive, the App uses
                 Google Sign-In to obtain your permission and saves your data to the hidden folder in your own Google
-                Drive.
+                Drive. For Team Sharing, the owner grants permission on Google's screen and the shared team's data is
+                saved in the owner's Google Drive.<br>
+                <strong>Firebase Authentication (Google):</strong> For Team Sharing, the App issues an ID to tell users
+                apart. Members are assigned an anonymous ID. No name or email address is registered.<br>
+                <strong>Cloud Functions for Firebase and Cloud Firestore (Google):</strong> Used to relay Team Sharing
+                data and to store the items listed under "What is stored on the developer's server" in Section 3.<br>
+                <strong>Firebase Cloud Messaging (Google):</strong> Used to deliver Team Sharing notifications.<br>
+                <strong>Firebase App Check (Google):</strong> Used to confirm that requests come from the genuine App
+                (using Apple's App Attest and Google's Play Integrity).
             </p>
 
-            <h2>5. Purpose of Use</h2>
+            <h2>6. Purpose of Use</h2>
             <p>The collected information is used solely for the following purposes:</p>
             <ul>
                 <li>Providing and maintaining the App and premium features</li>
                 <li>Providing Sync Across Devices and Switch Devices at your request</li>
+                <li>Providing Team Sharing at your request and notifying you of changes</li>
                 <li>Verifying purchase status and restoring purchases</li>
                 <li>Analyzing usage trends and improving functionality</li>
                 <li>Investigating crashes, defects, and abuse</li>
             </ul>
 
-            <h2>6. Children's Information</h2>
+            <h2>7. Children's Information</h2>
             <p>
                 The App is intended for coaches, staff, and other people who manage teams. Player names you enter may
                 include the names of children. The developer does not collect player names or other content you enter.
                 Data saved with Sync Across Devices or Switch Devices is stored only on your devices and in your own
-                iCloud or Google account. When you enter information about children, please obtain consent from their
-                parents or guardians where necessary, and enter only the minimum information needed for team
-                management. If you have questions about children's information, please contact us using the form in
-                Section 8.
+                iCloud or Google account. If you use Team Sharing, the player names and photos of the shared team are
+                saved in the owner's Google Drive and delivered to the members the owner has approved. They are not
+                stored on the developer's server. When you enter or share information about children, please obtain
+                consent from their parents or guardians where necessary, enter only the minimum information needed for
+                team management, and check who you share it with. If you have questions about children's information,
+                please contact us using the form in Section 9.
             </p>
 
-            <h2>7. External Links</h2>
+            <h2>8. External Links</h2>
             <p>
                 For more information on how each provider handles data, please refer to their respective privacy
                 policies.<br>
@@ -243,14 +359,14 @@
                     Privacy Policy</a>
             </p>
 
-            <h2>8. Contact Us</h2>
+            <h2>9. Contact Us</h2>
             <p>If you have any questions regarding this Privacy Policy, please contact us via the form below.</p>
             <p>
                 <a href="https://docs.google.com/forms/d/e/1FAIpQLSfXp5cAOJq2tXp3apMVFXlDvcrSBMcM8Q_7Ysnpou1ofqeg5Q/viewform?usp=header"
                     target="_blank" rel="noopener noreferrer">Contact Form</a>
             </p>
 
-            <h2>9. Changes to This Policy</h2>
+            <h2>10. Changes to This Policy</h2>
             <p>This policy may be updated without notice in response to changes in laws or service content. If
                 significant changes are made, we will notify users within the App or on this page.</p>
         </section>
@@ -262,7 +378,7 @@
             <p>
                 サッカーフォーメーションボード（以下、「本アプリ」）では、ユーザーの皆様に安心してご利用いただくために、以下の通り個人情報の取り扱いについて定めます。
             </p>
-            <p>最終改定日：2026年11月12日</p>
+            <p>最終改定日：2026年12月21日</p>
 
             <h2>1. 収集する情報</h2>
             <p>本アプリでは以下の情報を収集することがあります：</p>
@@ -270,6 +386,7 @@
                 <li>Firebase Analytics による匿名のアプリ利用状況データ</li>
                 <li>Firebase Crashlytics によるクラッシュレポートおよび端末の技術情報</li>
                 <li>RevenueCat による購入状態の管理に必要な匿名化ユーザーIDと購入・サブスクリプション情報</li>
+                <li>「チームでの共有」を使う場合に、共有の仕組みを動かすために必要な情報（第3項）</li>
             </ul>
             <p>
                 ユーザーが入力するチーム名、選手名、対戦相手名、メモ、作成したフォーメーション画像の内容は、Firebase Analytics または Firebase Crashlytics
@@ -277,6 +394,9 @@
             </p>
             <p>
                 本アプリ内で入力されたデータは、基本的にユーザーの端末内に保存されます。「端末間の同期」または「機種変更・引き継ぎ」を使う場合は、第2項のとおり、ユーザーご自身の iCloud または Google ドライブに保存されます。開発者はこのデータを受け取りません。また、OS の共有機能、端末のバックアップ機能等をユーザーが利用した場合も、データが端末の外に送られることがあります。
+            </p>
+            <p>
+                「チームでの共有」を使う場合は、第3項のとおり、共有したチームのデータが開発者のサーバーを通って、チームを共有した人（オーナー）の Google ドライブに保存され、オーナーが承認したメンバーに届きます。
             </p>
 
             <h2>2. 端末間の同期と機種変更・引き継ぎ</h2>
@@ -295,49 +415,97 @@
                 <li><strong>Google との連携を解除する方法：</strong>Google ドライブのデータを「クラウドのデータを削除」で削除すると、本アプリは Google アカウントへのアクセスの許可もあわせて取り消します。また、Google アカウントの設定の「サードパーティ製のアプリとサービス」（<a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">myaccount.google.com/connections</a>）からも、いつでも解除できます。解除すると、Google により本アプリの非表示のフォルダが削除されることがあります。</li>
                 <li><strong>計測について：</strong>これらの機能について Firebase Analytics と Firebase Crashlytics に送るのは、成功か失敗か、エラーの種類、おおよそのサイズの区分などの技術的な情報だけです。選手名などユーザーが入力した内容や、アクセストークンは送りません。</li>
             </ul>
-            <p>
-                現時点では、ほかの人（チームのメンバーなど）とデータを共有する機能はありません。将来この機能を加える場合は、提供を始める前に本ポリシーを改訂します。
-            </p>
 
-            <h2>3. Google のユーザーデータの取り扱い</h2>
+            <h2>3. チームでの共有</h2>
             <p>
-                Google ドライブを選んだ場合、本アプリが求める権限は、<code>https://www.googleapis.com/auth/drive.appdata</code>（Google ドライブ内の、本アプリ専用の設定データの参照・作成・削除）だけです。Google ドライブにあるほかのファイルは見られません。
+                本アプリには、チームのデータを、招いた人と共有する機能があります（チームプランの機能です）。チームを共有する人を「オーナー」、招かれた人を「メンバー」と呼びます。
             </p>
             <ul>
-                <li>この権限は、本アプリのデータを非表示のフォルダにバックアップし、ご自身の端末どうしで同期するためだけに使います。</li>
-                <li>Google API を通じて得たデータは、ユーザーの端末の中だけで処理し、開発者や、Google 以外の第三者には送りません。</li>
-                <li>Google API を通じて得たデータを、広告に使うこと、販売すること、汎用の人工知能や機械学習のモデルの開発・改善・学習に使うことはありません。開発者がこのデータを読むこともありません。</li>
+                <li><strong>共有されるもの：</strong>オーナーが共有したチームのデータ（ラインナップ、戦術ボード、試合記録、選手名簿（選手名、写真を含みます）、メンバーの名前と権限）です。共有していないチームや、個人のデータは共有されません。閲覧だけのメンバーには、オーナーまたは編集できるメンバーが公開したものだけが届きます。</li>
+                <li><strong>保存先：</strong>共有したチームのデータは、オーナーの Google ドライブに、本アプリが作ったファイルとして保存されます。オーナーの Google アカウントの容量を使います。</li>
+                <li><strong>開発者のサーバーの役割：</strong>メンバーは Google にログインせずに使えます。そのために、開発者が運営するサーバー（Google Cloud の Firebase、日本のリージョン）が、オーナーの許可を預かり、オーナーの Google ドライブとメンバーの端末の間でデータを中継します。データは暗号化された通信（HTTPS）で送られ、サーバーを通りますが、サーバーには保存しません。開発者が中身を見ることはありません。</li>
+                <li><strong>開発者のサーバーに保存するもの：</strong>
+                    <ul>
+                        <li>オーナーについて：Google アカウントの利用者 ID（数字の ID。メールアドレス・氏名ではありません）、Google ドライブへのアクセスの許可（暗号化して保管します）、購入状態の確認に使う匿名の ID とプランの状態</li>
+                        <li>メンバーについて：本アプリが自動で割り当てる匿名の ID、権限（編集・閲覧）、参加した日時、チームを最後に開いた日</li>
+                        <li>参加を依頼するときに入力した名前（オーナーが承認または却下するまでの一時的な保存です）</li>
+                        <li>チームについて：チーム名、共有の状態、人数、ファイルの版の番号、ファイルの要約（保存した日時、ランダムな端末 ID、機種名、件数）</li>
+                        <li>通知を届けるための宛先（通知用のトークン）と、通知の文面に使うアプリの言語</li>
+                        <li>操作の記録（だれが・どの種類の操作を・いつ行ったか。内容は含みません）</li>
+                    </ul>
+                </li>
+                <li><strong>保存しないもの：</strong>選手名、メンバーの名前（上の参加の依頼を除きます）、ラインナップ、戦術ボード、試合記録、写真は、開発者のサーバーには保存しません。メールアドレスは受け取りません。</li>
+                <li><strong>ほかの人に見えるもの：</strong>共有したチームのデータは、オーナーが承認したメンバーに見えます。参加を依頼するときに入力した名前は、オーナーと、そのチームのメンバーに見えます。招待リンクを開いた人には、チーム名が見えます。</li>
+                <li><strong>通知：</strong>参加の依頼、承認、チームの変更などを、Firebase Cloud Messaging の通知で知らせます。通知の文面に含まれるのは、チーム名と、参加を依頼した人の名前だけです。</li>
+                <li><strong>ユーザーが選んだときだけ動きます：</strong>オーナーが共有を始め、Google の画面で許可したとき、メンバーが招待リンクから参加を依頼したときだけ動きます。</li>
+                <li><strong>保存期間：</strong>
+                    <ul>
+                        <li>参加の依頼：承認または却下のときに消します。決まらないまま14日が過ぎたものは自動で消します。</li>
+                        <li>メンバーの情報：チームから外れたとき、または共有が終わったときに消します。</li>
+                        <li>共有を終えたチーム：チーム名、招待、操作の記録などはすぐに消します。メンバーの端末に「共有が終わった」ことを伝えるための印（匿名の ID と権限だけ）を30日間残し、そのあと消します。</li>
+                        <li>プランが切れたチーム：共有は一時停止になります。60日続くと、自動で共有を終えます。</li>
+                        <li>オーナーの情報：「チーム共有のアカウントを削除」を行うまで保存します。</li>
+                        <li>サーバーの動作の記録（ログ）：30日で自動で消えます。名前、通知の文面、アクセスの許可は記録しません。</li>
+                    </ul>
+                </li>
+            </ul>
+            <h3 id="delete-team-account">データの削除（チームでの共有）</h3>
+            <ul>
+                <li><strong>共有を終える：</strong>共有しているチームの画面から「共有を終える」を選ぶと、そのチームの共有が終わり、チームは自分だけのチームに戻ります。メンバーは見られなくなります。</li>
+                <li><strong>チーム共有のアカウントを削除する（オーナー）：</strong>設定 → データ →「チーム共有のアカウントを削除」で、開発者のサーバーにあるオーナーの情報（Google アカウントの利用者 ID、Google ドライブへのアクセスの許可、購入状態の確認に使う ID、通知の宛先）を消します。共有しているチームがあれば、その共有も終わります。Google へのアクセスの許可は、Google に取り消しを依頼します。ほかの人のチームにメンバーとして入っている場合、そのチームの名簿の情報と通知の宛先は、そのチームから抜けるまで残ります。端末の中のデータと、Google ドライブのファイルは消えません（ドライブのファイルは、Google ドライブでご自身で削除できます）。サブスクリプションは、この操作では変わりません（ストアの設定から管理できます）。本アプリが割り当てた匿名の ID そのものは、ほかの情報と結び付かない状態でサーバーに残ります。</li>
+                <li><strong>メンバーの情報を消す：</strong>チームの画面から「チームから抜ける」を選ぶと、そのチームの名簿からメンバーの情報が消えます。どのチームにも入っていない状態になると、通知の宛先も消します。</li>
+                <li><strong>アプリを入れ直した・機種を変えたあと（オーナー）：</strong>設定 → アプリ情報 →「チーム共有のアカウントを削除」から、共有に使った Google アカウントで確かめて、アカウントを削除できます。チームプランが終わっていても使えます。</li>
+                <li><strong>アプリを開けない場合：</strong><a href="delete-account.html#ja">チーム共有のアカウントとデータの削除</a>をご覧ください。</li>
+            </ul>
+
+            <h2>4. Google のユーザーデータの取り扱い</h2>
+            <p>本アプリが Google に求める権限は、使う機能によって次のとおりです。</p>
+            <ul>
+                <li>「端末間の同期」「機種変更・引き継ぎ」で Google ドライブを選んだ場合：<code>https://www.googleapis.com/auth/drive.appdata</code>（Google ドライブ内の、本アプリ専用の設定データの参照・作成・削除）</li>
+                <li>「チームでの共有」を始める場合（オーナーだけ）：<code>https://www.googleapis.com/auth/drive.file</code>（本アプリが作ったファイルの参照・編集・作成・削除）、<code>openid</code>（Google アカウントの確認）</li>
+            </ul>
+            <p>どちらの場合も、Google ドライブにあるほかのファイルは見られません。</p>
+            <ul>
+                <li><code>drive.appdata</code> の権限は、本アプリのデータを非表示のフォルダにバックアップし、ご自身の端末どうしで同期するためだけに使います。この権限で得たデータは、ユーザーの端末の中だけで処理し、開発者や、Google 以外の第三者には送りません。</li>
+                <li><code>drive.file</code> の権限は、共有したチームのデータをオーナーの Google ドライブに保存し、オーナーが承認したメンバーに届けるためだけに使います。この許可は開発者のサーバーが暗号化して預かり、サーバーはデータを中継するだけで、保存しません。届ける相手は、オーナーが承認したメンバーだけです。</li>
+                <li><code>openid</code> で受け取るのは、Google アカウントの利用者 ID（数字の ID）だけです。同じオーナーであることを確かめるために使います。メールアドレス、氏名、プロフィールは受け取りません。</li>
+                <li>Google API を通じて得たデータを、広告に使うこと、販売すること、汎用の人工知能や機械学習のモデルの開発・改善・学習に使うことはありません。開発者がこのデータを読むこともありません（法令で求められる場合、安全上の調査で必要な場合を除きます）。</li>
             </ul>
             <p>
                 サッカーフォーメーションボード（Soccer Lineup Board）が Google API から受け取った情報の使用と、他のアプリへの転送は、Limited Use の要件を含む <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a> に従います。
             </p>
 
-            <h2>4. 第三者サービスの利用について</h2>
+            <h2>5. 第三者サービスの利用について</h2>
             <p>
                 <strong>Apple App Store および Google Play:</strong> アプリ内課金およびサブスクリプションの決済処理にはAppleまたはGoogleを利用しています。クレジットカード情報その他の決済情報は各ストアにより処理され、本アプリでは保持しません。<br>
                 <strong>RevenueCat:</strong> 購入状態を安全に管理するためにRevenueCatを利用しています。RevenueCatには匿名化されたユーザーIDと購入・サブスクリプション情報が送信・保存される場合があり、個人の特定には使用しません。<br>
                 <strong>Firebase Analytics（Google）:</strong> アプリの利用状況を分析し、機能改善や利便性向上を行うため、匿名のアクセスデータを収集します。<br>
                 <strong>Firebase Crashlytics（Google）:</strong> クラッシュレポートや技術情報を収集し、不具合の調査および安定性向上に役立てます。これらの情報は個人を特定する目的では使用しません。<br>
                 <strong>iCloud（Apple）:</strong> 「端末間の同期」または「機種変更・引き継ぎ」で iCloud を選んだ場合、データはユーザーご自身の iCloud に保存されます。<br>
-                <strong>Google ドライブ、Google ログイン（Google）:</strong> Google ドライブを選んだ場合、Google ログインで許可を得て、データをユーザーご自身の Google ドライブの非表示のフォルダに保存します。
+                <strong>Google ドライブ、Google ログイン（Google）:</strong> Google ドライブを選んだ場合、Google ログインで許可を得て、データをユーザーご自身の Google ドライブの非表示のフォルダに保存します。「チームでの共有」では、オーナーが Google の画面で許可し、共有したチームのデータをオーナーの Google ドライブに保存します。<br>
+                <strong>Firebase Authentication（Google）:</strong> 「チームでの共有」で、利用者を見分けるための ID を発行します。メンバーには匿名の ID を割り当てます。氏名・メールアドレスは登録しません。<br>
+                <strong>Cloud Functions for Firebase・Cloud Firestore（Google）:</strong> 「チームでの共有」の中継と、第3項の「開発者のサーバーに保存するもの」の保管に使います。<br>
+                <strong>Firebase Cloud Messaging（Google）:</strong> 「チームでの共有」の通知を届けるために使います。<br>
+                <strong>Firebase App Check（Google）:</strong> 正規のアプリからの通信であることを確かめるために使います（Apple の App Attest、Google の Play Integrity を利用します）。
             </p>
 
-            <h2>5. 利用目的</h2>
+            <h2>6. 利用目的</h2>
             <p>収集した情報は、以下の目的の範囲で利用します。</p>
             <ul>
                 <li>本アプリおよびプレミアム機能の提供、維持のため</li>
                 <li>ユーザーの求めに応じて、端末間の同期と機種変更・引き継ぎを提供するため</li>
+                <li>ユーザーの求めに応じて、チームでの共有を提供し、変更を通知するため</li>
                 <li>購入状態の確認および復元のため</li>
                 <li>利用傾向の分析および機能改善のため</li>
                 <li>クラッシュ、不具合、不正利用の調査対応のため</li>
             </ul>
 
-            <h2>6. 子どもの情報について</h2>
+            <h2>7. 子どもの情報について</h2>
             <p>
-                本アプリは、監督・コーチ・スタッフなど、チームを運営する方が使うことを想定しています。入力する選手名には、子どもの名前が含まれることがあります。開発者は、選手名などユーザーが入力した内容を収集しません。「端末間の同期」や「機種変更・引き継ぎ」で保存したデータも、ユーザーの端末と、ユーザーご自身の iCloud または Google アカウントの中にだけ保存されます。子どもの情報を入力するときは、必要に応じて保護者の同意を得たうえで、チームの運営に必要な範囲にとどめてください。子どもの情報についてのご質問は、第8項のフォームよりご連絡ください。
+                本アプリは、監督・コーチ・スタッフなど、チームを運営する方が使うことを想定しています。入力する選手名には、子どもの名前が含まれることがあります。開発者は、選手名などユーザーが入力した内容を収集しません。「端末間の同期」や「機種変更・引き継ぎ」で保存したデータも、ユーザーの端末と、ユーザーご自身の iCloud または Google アカウントの中にだけ保存されます。「チームでの共有」を使うと、共有したチームの選手名や写真は、オーナーの Google ドライブに保存され、オーナーが承認したメンバーに届きます。開発者のサーバーには保存しません。子どもの情報を入力・共有するときは、必要に応じて保護者の同意を得たうえで、チームの運営に必要な範囲にとどめ、共有する相手を確かめてください。子どもの情報についてのご質問は、第9項のフォームよりご連絡ください。
             </p>
 
-            <h2>7. 外部サービスのポリシー</h2>
+            <h2>8. 外部サービスのポリシー</h2>
             <p>
                 各事業者によるデータの取り扱いについては、それぞれのプライバシーポリシーをご確認ください。<br>
                 <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple
@@ -350,14 +518,14 @@
                     Privacy Policy</a>
             </p>
 
-            <h2>8. お問い合わせ</h2>
+            <h2>9. お問い合わせ</h2>
             <p>プライバシーポリシーに関するご質問は、以下のフォームよりご連絡ください。</p>
             <p>
                 <a href="https://docs.google.com/forms/d/e/1FAIpQLSfXp5cAOJq2tXp3apMVFXlDvcrSBMcM8Q_7Ysnpou1ofqeg5Q/viewform?usp=header"
                     target="_blank" rel="noopener noreferrer">お問い合わせフォーム</a>
             </p>
 
-            <h2>9. 改訂について</h2>
+            <h2>10. 改訂について</h2>
             <p>本ポリシーは、法令やサービス内容の変更に応じて予告なく更新される場合があります。重要な変更がある場合には、本アプリ内または本ページにて告知いたします。</p>
         </section>
 
