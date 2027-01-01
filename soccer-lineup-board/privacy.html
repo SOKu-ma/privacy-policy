@@ -99,7 +99,7 @@
                 This Privacy Policy describes how Soccer Lineup Board (hereinafter referred to as "the App")
                 handles user information to ensure safe and secure usage.
             </p>
-            <p>Last updated: December 27, 2026</p>
+            <p>Last updated: January 1, 2027</p>
 
             <h2>1. Information We Collect</h2>
             <p>The App may collect the following information:</p>
@@ -109,6 +109,7 @@
                 <li>An anonymized user ID and purchase or subscription information required to manage purchase status
                     through RevenueCat</li>
                 <li>If you use Team Sharing, the information needed to run sharing (Section 3)</li>
+                <li>An identifier issued for the App and used by Firebase Remote Config to deliver settings (Section 5)</li>
             </ul>
             <p>
                 Team names, player names, opponent names, notes, and the content of formation images created by users
@@ -318,7 +319,10 @@
                 data and to store the items listed under "What is stored on the developer's server" in Section 3.<br>
                 <strong>Firebase Cloud Messaging (Google):</strong> Used to deliver Team Sharing notifications.<br>
                 <strong>Firebase App Check (Google):</strong> Used to confirm that requests come from the genuine App
-                (using Apple's App Attest and Google's Play Integrity).
+                (using Apple's App Attest and Google's Play Integrity).<br>
+                <strong>Firebase Remote Config (Google):</strong> Used to deliver App settings and to compare and improve
+                how screens are presented. When the App receives settings, an identifier issued for the App (a Firebase
+                installation ID) is sent to Google. This identifier is not used to personally identify users.
             </p>
 
             <h2>6. Purpose of Use</h2>
@@ -348,13 +352,14 @@
                 Age range signals: Where the law requires it (such as California's Digital Age Assurance Act), the App
                 receives only your age range (under 13, 13–15, 16–17, or 18 and over) from your device's operating system
                 (Apple's Declared Age Range or Google Play's Age Signals). The App does not receive your date of birth.
-                The age range is stored only on your device. It is not sent to the developer, used for analytics, or
-                included in backups or sync. The App checks it again about every 30 days.
+                The age range is stored on your device. It is not sent to the developer, used for analytics, or
+                included in the App's own backup or sync features. The operating system may include it with other App
+                data in a device backup or when you move to a new device. The App checks it again about every 30 days.
             </p>
             <p>
                 If the App learns that the user is under 13, it stops usage data collection (Firebase Analytics) and deletes the analytics data left on the device, and does not provide Team Sharing (including its notifications), the in-app survey, or the inquiry form.
-                Crash reports (Firebase Crashlytics) and purchase verification (RevenueCat) continue to be used so that
-                the App and purchases keep working.
+                Crash reports (Firebase Crashlytics), purchase verification (RevenueCat), and delivery of App settings
+                (Firebase Remote Config) continue to be used so that the App and purchases keep working.
             </p>
 
             <h2>8. External Links</h2>
@@ -390,7 +395,7 @@
             <p>
                 サッカーフォーメーションボード（以下、「本アプリ」）では、ユーザーの皆様に安心してご利用いただくために、以下の通り個人情報の取り扱いについて定めます。
             </p>
-            <p>最終改定日：2026年12月27日</p>
+            <p>最終改定日：2027年1月1日</p>
 
             <h2>1. 収集する情報</h2>
             <p>本アプリでは以下の情報を収集することがあります：</p>
@@ -399,6 +404,7 @@
                 <li>Firebase Crashlytics によるクラッシュレポートおよび端末の技術情報</li>
                 <li>RevenueCat による購入状態の管理に必要な匿名化ユーザーIDと購入・サブスクリプション情報</li>
                 <li>「チームでの共有」を使う場合に、共有の仕組みを動かすために必要な情報（第3項）</li>
+                <li>Firebase Remote Config による設定の配信に使う、アプリごとに発行される識別子（第5項）</li>
             </ul>
             <p>
                 ユーザーが入力するチーム名、選手名、対戦相手名、メモ、作成したフォーメーション画像の内容は、Firebase Analytics または Firebase Crashlytics
@@ -498,7 +504,8 @@
                 <strong>Firebase Authentication（Google）:</strong> 「チームでの共有」で、利用者を見分けるための ID を発行します。メンバーには匿名の ID を割り当てます。氏名・メールアドレスは登録しません。<br>
                 <strong>Cloud Functions for Firebase・Cloud Firestore（Google）:</strong> 「チームでの共有」の中継と、第3項の「開発者のサーバーに保存するもの」の保管に使います。<br>
                 <strong>Firebase Cloud Messaging（Google）:</strong> 「チームでの共有」の通知を届けるために使います。<br>
-                <strong>Firebase App Check（Google）:</strong> 正規のアプリからの通信であることを確かめるために使います（Apple の App Attest、Google の Play Integrity を利用します）。
+                <strong>Firebase App Check（Google）:</strong> 正規のアプリからの通信であることを確かめるために使います（Apple の App Attest、Google の Play Integrity を利用します）。<br>
+                <strong>Firebase Remote Config（Google）:</strong> アプリの設定を配信し、画面の見せ方を比べて改善するために使います。設定を受け取るときに、アプリごとに発行される識別子（Firebase インストール ID）が Google に送信されます。この識別子は個人を特定する目的では使用しません。
             </p>
 
             <h2>6. 利用目的</h2>
@@ -517,10 +524,10 @@
                 本アプリは、監督・コーチ・スタッフなど、チームを運営する方が使うことを想定しています。入力する選手名には、子どもの名前が含まれることがあります。開発者は、選手名などユーザーが入力した内容を収集しません。「端末間の同期」や「機種変更・引き継ぎ」で保存したデータも、ユーザーの端末と、ユーザーご自身の iCloud または Google アカウントの中にだけ保存されます。「チームでの共有」を使うと、共有したチームの選手名や写真は、オーナーの Google ドライブに保存され、オーナーが承認したメンバーに届きます。開発者のサーバーには保存しません。子どもの情報を入力・共有するときは、必要に応じて保護者の同意を得たうえで、チームの運営に必要な範囲にとどめ、共有する相手を確かめてください。子どもの情報についてのご質問は、第9項のフォームよりご連絡ください。
             </p>
             <p>
-                年齢層の確認：法令（米国カリフォルニア州のデジタル年齢保証法など）で求められる地域では、本アプリは端末の OS（Apple の Declared Age Range、Google Play の Age Signals）から、お使いの方の年齢層（13歳未満・13〜15歳・16〜17歳・18歳以上の区分）だけを受け取ります。生年月日は受け取りません。受け取った年齢層は端末の中にだけ保存し、開発者への送信、利用状況の分析、バックアップや同期には使いません。約30日ごとに確認し直します。
+                年齢層の確認：法令（米国カリフォルニア州のデジタル年齢保証法など）で求められる地域では、本アプリは端末の OS（Apple の Declared Age Range、Google Play の Age Signals）から、お使いの方の年齢層（13歳未満・13〜15歳・16〜17歳・18歳以上の区分）だけを受け取ります。生年月日は受け取りません。受け取った年齢層は端末の中に保存し、開発者への送信、利用状況の分析、アプリのバックアップや同期の機能には使いません。端末のバックアップや機種変更では、OS がアプリのほかのデータと一緒に取り扱うことがあります。約30日ごとに確認し直します。
             </p>
             <p>
-                13歳未満と分かった場合、本アプリは利用状況の収集（Firebase Analytics。端末に残る分析データも消去します）、チームでの共有（その通知を含みます）、アプリ内アンケート、お問い合わせフォームの提供を停止します。クラッシュレポート（Firebase Crashlytics）と購入の確認（RevenueCat）は、アプリと購入が正しく動くよう引き続き使用します。
+                13歳未満と分かった場合、本アプリは利用状況の収集（Firebase Analytics。端末に残る分析データも消去します）、チームでの共有（その通知を含みます）、アプリ内アンケート、お問い合わせフォームの提供を停止します。クラッシュレポート（Firebase Crashlytics）、購入の確認（RevenueCat）、設定の配信（Firebase Remote Config）は、アプリと購入が正しく動くよう引き続き使用します。
             </p>
 
             <h2>8. 外部サービスのポリシー</h2>
